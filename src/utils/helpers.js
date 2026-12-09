@@ -13,6 +13,14 @@ export const getBMICategory = (bmi) => {
   return { label: 'Obese', color: '#ff4d6a' };
 };
 
+export const calculateIdealWeight = (height) => {
+  const h = height / 100;
+  const min = (18.5 * h * h).toFixed(1);
+  const max = (24.9 * h * h).toFixed(1);
+  const perfect = (21.7 * h * h).toFixed(1);
+  return { perfect, min, max };
+};
+
 export const calculateTDEE = (weight, height, age, gender, activity) => {
   let bmr;
   if (gender === 'male') {

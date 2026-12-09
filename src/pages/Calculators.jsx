@@ -3,7 +3,7 @@ import { useState, useMemo } from 'react';
 import Tabs from '../components/common/Tabs';
 import FormInput from '../components/common/FormInput';
 import FormSelect from '../components/common/FormSelect';
-import { calculateBMI, getBMICategory, calculateTDEE, calculateMacros } from '../utils/helpers';
+import { calculateBMI, getBMICategory, calculateIdealWeight, calculateTDEE, calculateMacros } from '../utils/helpers';
 import { validators } from '../utils/validators';
 import './Calculators.css';
 
@@ -48,7 +48,8 @@ const Calculators = () => {
     if (!w || !h) return;
     const bmi = calculateBMI(w, h);
     const cat = getBMICategory(bmi);
-    setBmiResult({ value: bmi, ...cat });
+    const ideal = calculateIdealWeight(h);
+    setBmiResult({ value: bmi, ...cat, ideal });
   };
 
   const handleTDEE = (e) => {
@@ -95,6 +96,12 @@ const Calculators = () => {
               <div className="calc-result">
                 <div className="calc-result-value" style={{ color: bmiResult.color }}>{bmiResult.value}</div>
                 <div className="calc-result-label">Your BMI — <strong style={{ color: bmiResult.color }}>{bmiResult.label}</strong></div>
+                {bmiResult.label !== 'Normal' && (
+                  <div className="calc-recommendation" style={{ marginTop: 'var(--space-md)', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+                    Ideal weight to maintain: <strong style={{ color: 'var(--color-text)' }}>{bmiResult.ideal.perfect} kg</strong>
+                    <br />(Healthy range: {bmiResult.ideal.min} - {bmiResult.ideal.max} kg)
+                  </div>
+                )}
               </div>
             )}
           </div>
