@@ -4,7 +4,7 @@ import React from 'react';
  * Helper function to parse active muscle groups from exercise category & muscle array
  */
 const getActiveMuscleGroups = (categoryInput, musclesInput = [], secondaryMusclesInput = []) => {
-  const catName = (typeof categoryInput === 'object' ? categoryInput?.name : categoryInput || '').toLowerCase();
+  const catName = (typeof categoryInput === 'object' ? (categoryInput?.name || '') : (categoryInput || '')).toLowerCase();
   
   const primaryNames = musclesInput.map(m => (typeof m === 'object' ? m.name_en || m.name || '' : String(m)).toLowerCase());
   const secondaryNames = secondaryMusclesInput.map(m => (typeof m === 'object' ? m.name_en || m.name || '' : String(m)).toLowerCase());

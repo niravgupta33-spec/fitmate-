@@ -1,10 +1,9 @@
 // Calculators Page with Tabs (Lectures 31-36, 55-60, 61-66)
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import Tabs from '../components/common/Tabs';
 import FormInput from '../components/common/FormInput';
 import FormSelect from '../components/common/FormSelect';
 import { calculateBMI, getBMICategory, calculateIdealWeight, calculateTDEE, calculateMacros } from '../utils/helpers';
-import { validators } from '../utils/validators';
 import './Calculators.css';
 
 const tabs = [

@@ -12,7 +12,7 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Tooltip, Le
 
 const Dashboard = () => {
   const { user } = useAuth();
-  const { workoutLogs, meals, todayStats, goals, addWater, removeWater } = useFitness();
+  const { workoutLogs, meals, todayStats, addWater, removeWater } = useFitness();
 
   // Weekly calories chart data (useMemo for performance)
   const weeklyData = useMemo(() => {

@@ -1,14 +1,14 @@
-// Workouts Page (Lectures 61-66: Search/Filter/Sort, 67-72: API + Pagination + Debounce)
-import { useState, useEffect, useMemo, useCallback } from 'react';
+// Workouts Page (Lectures 61-66: Search/Filter/Sort, 67-72: API + Skeleton + Infinite Scroll + Pagination)
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { FiBookmark, FiSearch, FiActivity, FiCalendar } from 'react-icons/fi';
+import { FiBookmark, FiCalendar } from 'react-icons/fi';
 import { fetchExercises, fetchExerciseCategories } from '../services/api';
 import { useDebounce } from '../hooks/useDebounce';
 import { useFitness } from '../context/FitnessContext';
 import SearchBar from '../components/common/SearchBar';
 import Dropdown from '../components/common/Dropdown';
 import Pagination from '../components/common/Pagination';
-import Loader from '../components/common/Loader';
+import SkeletonCard from '../components/common/SkeletonCard';
 import { capitalizeFirst, truncateText } from '../utils/helpers';
 import AnatomicalTargetMap from '../components/common/AnatomicalTargetMap';
 import './Workouts.css';
@@ -25,12 +25,15 @@ const Workouts = () => {
   const [exercises, setExercises] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('name-asc');
   const [filterCat, setFilterCat] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [scrollMode, setScrollMode] = useState('infinite');
+  const sentinelRef = useRef(null);
   const navigate = useNavigate();
   const { toggleBookmark, isBookmarked } = useFitness();
 
@@ -41,28 +44,67 @@ const Workouts = () => {
     fetchExerciseCategories().then(setCategories).catch(() => {});
   }, []);
 
-  // Reset page when filter/search changes
+  // Reset page when filter/search/mode changes
   useEffect(() => {
     setPage(1);
-  }, [filterCat, debouncedSearch]);
+  }, [filterCat, debouncedSearch, scrollMode]);
 
-  // Fetch exercises
+  // Fetch exercises (append in infinite mode when page > 1, replace otherwise)
   useEffect(() => {
+    let cancelled = false;
     const load = async () => {
-      setLoading(true);
+      const isAppending = scrollMode === 'infinite' && page > 1;
+      if (isAppending) {
+        setLoadingMore(true);
+      } else {
+        setLoading(true);
+      }
       setError(null);
       try {
         const data = await fetchExercises(page, 20, filterCat || undefined);
-        setExercises(data.results);
+        if (cancelled) return;
+        setExercises((prev) => {
+          if (!isAppending) return data.results;
+          const seen = new Set(prev.map((item) => item.id));
+          const next = data.results.filter((item) => !seen.has(item.id));
+          return [...prev, ...next];
+        });
         setTotalPages(data.totalPages);
-      } catch (err) {
-        setError('Failed to load exercises. Please try again.');
+      } catch {
+        if (!cancelled) {
+          setError('Failed to load exercises. Please try again.');
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setLoadingMore(false);
+        }
       }
     };
     load();
-  }, [page, filterCat]);
+    return () => {
+      cancelled = true;
+    };
+  }, [page, filterCat, scrollMode]);
+
+  // Infinite scroll observer (Lectures 67-72)
+  useEffect(() => {
+    if (scrollMode !== 'infinite' || loading || loadingMore || page >= totalPages) return;
+    const target = sentinelRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setPage((prev) => (prev < totalPages ? prev + 1 : prev));
+        }
+      },
+      { rootMargin: '240px' }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [scrollMode, loading, loadingMore, page, totalPages]);
 
   // Category options for dropdown
   const categoryOptions = useMemo(() => [
@@ -130,11 +172,21 @@ const Workouts = () => {
           <div className="workouts-filters">
             <Dropdown label="Category" options={categoryOptions} value={filterCat} onChange={setFilterCat} />
             <Dropdown label="Sort" options={sortOptions} value={sortBy} onChange={setSortBy} />
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setScrollMode((m) => (m === 'infinite' ? 'pagination' : 'infinite'))}
+              aria-label="Toggle browse mode"
+            >
+              {scrollMode === 'infinite' ? 'Infinite Scroll: On' : 'Pagination Mode'}
+            </button>
           </div>
         </div>
 
         {loading ? (
-          <Loader />
+          <div className="workouts-grid" aria-label="Loading exercises">
+            <SkeletonCard count={8} />
+          </div>
         ) : error ? (
           <div className="workout-empty">
             <p>⚠️ {error}</p>
@@ -181,7 +233,24 @@ const Workouts = () => {
                 );
               })}
             </div>
-            <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+            {scrollMode === 'infinite' ? (
+              <>
+                {loadingMore && (
+                  <div className="workouts-grid" style={{ marginTop: 'var(--space-lg)' }} aria-label="Loading more exercises">
+                    <SkeletonCard count={4} />
+                  </div>
+                )}
+                {page < totalPages ? (
+                  <div ref={sentinelRef} style={{ height: 24, marginTop: 'var(--space-md)' }} aria-hidden="true" />
+                ) : (
+                  <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginTop: 'var(--space-xl)' }}>
+                    You&apos;ve reached the end of the exercise library.
+                  </p>
+                )}
+              </>
+            ) : (
+              <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+            )}
           </>
         )}
       </div>

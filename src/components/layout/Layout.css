@@ -143,11 +143,16 @@
     padding: var(--space-xl);
     gap: var(--space-sm);
     transform: translateX(100%);
-    transition: transform var(--transition-base);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--transition-base), visibility var(--transition-base);
+    z-index: 499;
   }
 
   .navbar-links.open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .nav-link {

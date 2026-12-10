@@ -1,10 +1,12 @@
 // Custom Hook: useFetch (Lectures 31-36, 67-72)
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 export const useFetch = (url, options = {}) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
 
   const fetchData = useCallback(async (fetchUrl) => {
     const targetUrl = fetchUrl || url;
@@ -13,7 +15,7 @@ export const useFetch = (url, options = {}) => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(targetUrl, options);
+      const response = await fetch(targetUrl, optionsRef.current);
       if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
       const result = await response.json();
       setData(result);
@@ -25,10 +27,10 @@ export const useFetch = (url, options = {}) => {
   }, [url]);
 
   useEffect(() => {
-    if (url && !options.manual) {
+    if (url && !optionsRef.current?.manual) {
       fetchData();
     }
-  }, [url]);
+  }, [url, fetchData]);
 
   return { data, loading, error, refetch: fetchData };
 };

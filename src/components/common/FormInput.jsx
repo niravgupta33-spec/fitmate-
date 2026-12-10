@@ -1,7 +1,8 @@
-// Reusable FormInput Component (Lectures 55-60)
+// Reusable FormInput Component with React.memo (Lectures 55-60, 73-78)
+import { memo } from 'react';
 import './Common.css';
 
-const FormInput = ({ label, id, type = 'text', value, onChange, error, placeholder, ...props }) => {
+const FormInput = memo(({ label, id, type = 'text', value, onChange, error, placeholder, ...props }) => {
   return (
     <div className="form-group">
       {label && <label className="form-label" htmlFor={id}>{label}</label>}
@@ -19,6 +20,8 @@ const FormInput = ({ label, id, type = 'text', value, onChange, error, placehold
       {error && <span id={`${id}-error`} className="form-error" role="alert">{error}</span>}
     </div>
   );
-};
+});
+
+FormInput.displayName = 'FormInput';
 
 export default FormInput;

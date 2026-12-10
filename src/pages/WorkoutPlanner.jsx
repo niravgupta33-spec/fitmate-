@@ -1,7 +1,7 @@
 // Workout Planner Page — Plan today's workout by selecting exercises
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiPlus, FiTrash2, FiCheck, FiCheckCircle, FiSearch, FiX, FiChevronDown, FiChevronUp, FiClock, FiTarget } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiCheck, FiCheckCircle, FiSearch, FiX, FiClock, FiTarget } from 'react-icons/fi';
 import { fetchExercises, fetchExerciseCategories } from '../services/api';
 import { useDebounce } from '../hooks/useDebounce';
 import { useFitness } from '../context/FitnessContext';

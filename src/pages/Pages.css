@@ -123,6 +123,9 @@
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .chart-card h3 { margin-bottom: var(--space-lg); font-size: var(--fs-lg); }

@@ -1,7 +1,7 @@
-// API Service Layer (Lectures 67-72)
+// API Service Layer (Lectures 67-72, 79-84: Environment Variables)
 import axios from 'axios';
 
-const WGER_BASE = 'https://wger.de/api/v2';
+const WGER_BASE = import.meta.env.VITE_WGER_API_URL || 'https://wger.de/api/v2';
 
 const api = axios.create({
   baseURL: WGER_BASE,

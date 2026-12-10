@@ -244,12 +244,15 @@ ul, ol {
   overflow: hidden;
 }
 
-.btn-primary {
+.btn-primary,
+a.btn-primary,
+a.btn-primary:hover {
   background: var(--color-accent);
   color: var(--color-text-inverse);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+a.btn-primary:hover {
   background: var(--color-accent-hover);
   box-shadow: var(--shadow-glow);
   transform: translateY(-2px);
