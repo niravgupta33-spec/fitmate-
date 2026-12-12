@@ -8,6 +8,7 @@ import { useFitness } from '../context/FitnessContext';
 import { capitalizeFirst } from '../utils/helpers';
 import Loader from '../components/common/Loader';
 import Dropdown from '../components/common/Dropdown';
+import WorkoutTimer from '../components/common/WorkoutTimer';
 import './Workouts.css';
 
 const WorkoutPlanner = () => {
@@ -92,6 +93,9 @@ const WorkoutPlanner = () => {
         <p className="section-subtitle">
           Build your workout — add exercises, set your reps & sets, and check them off as you go.
         </p>
+
+        {/* Live Stopwatch & Rest Timer */}
+        <WorkoutTimer />
 
         {/* Progress Bar */}
         {todayPlan.length > 0 && (
