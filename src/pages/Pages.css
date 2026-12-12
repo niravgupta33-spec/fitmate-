@@ -17,6 +17,50 @@
 .meal-form .form-group { margin-bottom: 0; }
 .meal-form .btn { margin-top: auto; height: 48px; }
 
+/* Meal Auto-Detect Bar */
+.meal-autodetect {
+  margin-top: calc(var(--space-md) * -1);
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.meal-autodetect-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--fs-sm);
+  color: var(--color-accent);
+}
+
+.meal-suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.meal-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.meal-chip:hover,
+.meal-chip.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
 /* Meal List */
 .meal-list { display: flex; flex-direction: column; gap: var(--space-md); }
 
