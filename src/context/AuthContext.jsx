@@ -1,35 +1,55 @@
-// AuthContext — Authentication State (Lectures 49-54)
+// AuthContext — Authentication State (Connected to MySQL Backend with localStorage fallback)
 import { createContext, useContext, useCallback } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { backendApi } from '../services/api';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser, removeUser] = useLocalStorage('fitmate-user', null);
 
-  const login = useCallback((email, password) => {
-    // Simulated auth — check stored users
-    const users = JSON.parse(localStorage.getItem('fitmate-users') || '[]');
-    const found = users.find((u) => u.email === email && u.password === password);
-    if (found) {
-      const { password: _, ...safeUser } = found;
+  const login = useCallback(async (email, password) => {
+    try {
+      const { data } = await backendApi.post('/auth/login', { email, password });
+      setUser(data);
+      return { success: true };
+    } catch (err) {
+      if (err.response) {
+        return { success: false, error: err.response.data?.error || 'Invalid email or password' };
+      }
+      // Offline fallback if Express server is not running
+      const users = JSON.parse(localStorage.getItem('fitmate-users') || '[]');
+      const found = users.find((u) => u.email === email && u.password === password);
+      if (found) {
+        const { password: _, ...safeUser } = found;
+        setUser(safeUser);
+        return { success: true };
+      }
+      return { success: false, error: 'Invalid email or password' };
+    }
+  }, [setUser]);
+
+  const register = useCallback(async (name, email, password) => {
+    try {
+      const { data } = await backendApi.post('/auth/register', { name, email, password });
+      setUser(data);
+      return { success: true };
+    } catch (err) {
+      if (err.response) {
+        return { success: false, error: err.response.data?.error || 'Registration failed' };
+      }
+      // Offline fallback if Express server is not running
+      const users = JSON.parse(localStorage.getItem('fitmate-users') || '[]');
+      if (users.find((u) => u.email === email)) {
+        return { success: false, error: 'Email already registered' };
+      }
+      const newUser = { id: Date.now().toString(), name, email, password, joinedAt: new Date().toISOString() };
+      users.push(newUser);
+      localStorage.setItem('fitmate-users', JSON.stringify(users));
+      const { password: _, ...safeUser } = newUser;
       setUser(safeUser);
       return { success: true };
     }
-    return { success: false, error: 'Invalid email or password' };
-  }, [setUser]);
-
-  const register = useCallback((name, email, password) => {
-    const users = JSON.parse(localStorage.getItem('fitmate-users') || '[]');
-    if (users.find((u) => u.email === email)) {
-      return { success: false, error: 'Email already registered' };
-    }
-    const newUser = { id: Date.now().toString(), name, email, password, joinedAt: new Date().toISOString() };
-    users.push(newUser);
-    localStorage.setItem('fitmate-users', JSON.stringify(users));
-    const { password: _, ...safeUser } = newUser;
-    setUser(safeUser);
-    return { success: true };
   }, [setUser]);
 
   const logout = useCallback(() => {

@@ -6,14 +6,14 @@
 <style>
   @page {
     size: A4;
-    margin: 20mm 18mm 20mm 18mm;
+    margin: 15mm 16mm 15mm 16mm;
   }
   * { box-sizing: border-box; }
   body {
     font-family: "Times New Roman", Georgia, serif;
     color: #111827;
-    font-size: 11.5pt;
-    line-height: 1.5;
+    font-size: 10.8pt;
+    line-height: 1.4;
     margin: 0;
     padding: 0;
   }
@@ -54,54 +54,56 @@
 
   /* Headings */
   h2 {
-    font-size: 15pt;
-    margin: 18px 0 8px 0;
+    font-size: 14pt;
+    margin: 12px 0 6px 0;
     border-bottom: 1.5px solid #1e4d5c;
     padding-bottom: 3px;
     color: #0f172a;
   }
-  h3 { font-size: 12.5pt; margin: 14px 0 6px 0; color: #111827; }
-  h4 { font-size: 11.5pt; margin: 12px 0 4px 0; color: #1e4d5c; }
-  p { margin: 6px 0 10px 0; text-align: justify; }
-  ul { margin: 6px 0 10px 20px; }
-  li { margin-bottom: 4px; }
+  h3 { font-size: 11.8pt; margin: 10px 0 4px 0; color: #111827; }
+  h4 { font-size: 11pt; margin: 8px 0 3px 0; color: #1e4d5c; }
+  p { margin: 4px 0 7px 0; text-align: justify; }
+  ul { margin: 4px 0 7px 20px; }
+  li { margin-bottom: 2px; }
 
   /* TOC */
-  .toc-row { display: flex; align-items: baseline; margin: 4px 0; font-size: 11pt; }
-  .toc-row.main { font-weight: bold; margin-top: 8px; }
-  .toc-row.sub { padding-left: 18px; }
-  .toc-row.sub2 { padding-left: 34px; font-size: 10pt; }
-  .toc-dots { flex: 1; border-bottom: 1px dotted #94a3b8; margin: 0 8px; }
+  .toc-row { display: flex; align-items: baseline; margin: 1.5px 0; font-size: 10pt; line-height: 1.3; }
+  .toc-row.main { font-weight: bold; margin-top: 5px; }
+  .toc-row.sub { padding-left: 16px; }
+  .toc-row.sub2 { padding-left: 30px; font-size: 9.2pt; }
+  .toc-dots { flex: 1; border-bottom: 1px dotted #94a3b8; margin: 0 6px; }
 
   /* Tables */
-  .table-caption { text-align: center; font-size: 10pt; font-weight: bold; margin: 10px 0 4px 0; color: #334155; }
-  .fig-caption { text-align: center; font-size: 10pt; margin: 6px 0 14px 0; color: #334155; }
+  .table-caption { text-align: center; font-size: 9.5pt; font-weight: bold; margin: 6px 0 3px 0; color: #334155; page-break-after: avoid; break-after: avoid; }
+  .fig-caption { text-align: center; font-size: 9.5pt; margin: 4px 0 10px 0; color: #334155; page-break-before: avoid; break-before: avoid; }
   table.std-table {
     width: 100%;
     border-collapse: collapse;
-    margin: 4px 0 14px 0;
-    font-size: 10pt;
+    margin: 3px 0 10px 0;
+    font-size: 9.5pt;
   }
   table.std-table th {
     background: #1e4d5c;
     color: #ffffff;
     text-align: left;
-    padding: 6px 8px;
+    padding: 4px 7px;
     border: 1px solid #cbd5e1;
   }
   table.std-table td {
-    padding: 5px 8px;
+    padding: 3.5px 7px;
     border: 1px solid #cbd5e1;
     vertical-align: top;
   }
   table.std-table tbody tr:nth-child(even) { background: #f1f5f9; }
 
   /* ER Diagram */
-  .er-wrap { text-align: center; margin: 10px 0; }
-  .er-svg { width: 100%; max-width: 760px; height: auto; border: 1px solid #e2e8f0; background: #fafafa; }
+  .er-wrap { text-align: center; margin: 6px 0; }
+  .er-svg { width: 100%; max-width: 625px; height: auto; border: 1px solid #e2e8f0; background: #fafafa; }
 
   /* Use Cases & MySQL Result Grid */
-  .use-case { margin-bottom: 18px; page-break-inside: avoid; break-inside: avoid; }
+  .use-case { margin-bottom: 14px; }
+  h2, h3, .sql-label, pre.sql-box, .interp, .result-grid-bar, thead { page-break-after: avoid; break-after: avoid; }
+  pre.sql-box, table.result-grid tr, table.std-table tr { page-break-inside: avoid; break-inside: avoid; }
   .sql-label { font-weight: bold; margin: 4px 0 2px 0; }
   pre.sql-box {
     font-family: Consolas, "Courier New", monospace;
@@ -168,15 +170,14 @@
   <div class="cover-meta">
     <div>
       <h4>Supervised By:</h4>
-      <div>Faculty Name: [Faculty Name]</div>
+      <div>Faculty Name: Mrs. Niharika Ma'am</div>
+      <div style="padding-left: 96px;">Mr. Nitin Sir</div>
     </div>
     <div>
       <h4>Submitted By:</h4>
-      <div>Name: [Student Name 1] ([Roll No 1])</div>
-      <div>[Student Name 2] ([Roll No 2])</div>
-      <div>[Student Name 3] ([Roll No 3])</div>
-      <div>[Student Name 4] ([Roll No 4])</div>
-      <div style="margin-top: 12px;"><strong>Group – [Group] (PID: [PID])</strong></div>
+      <div>Name: Nirav Gupta</div>
+      <div>Navdeep Guliani</div>
+      <div style="margin-top: 12px;"><strong>Group – 3G5</strong></div>
     </div>
   </div>
 
@@ -209,7 +210,6 @@
 <div class="toc-row sub2"><span>Use Case 1: Display all exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 2: Display exercise name, equipment and calories burned per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 3: Display exercises burning more than 8 calories per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 4: Display meals with more than 500 calories.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 5: Display active users.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 6: Display exercises in ascending order of calories per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 7: Display the five highest calorie-burning exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 8: Display unique equipment types.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 9: Find exercises whose names contain the word 'Press'.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 10: Display users whose names start with 'A'.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 11: Count the total number of exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 12: Calculate the average calories per minute across all exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 13: Find the maximum and minimum meal calories.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 14: Calculate the total calories burned across all logged workouts.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 15: Count users grouped by account status.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 16: Count exercises in each category.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 17: Display categories having more than 2 exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 18: Calculate average calories per minute category-wise.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 19: Display exercises with category names.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 20: Display exercises and their targeted muscles.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 21: Display pending workout plans with user and exercise details.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 22: Display workout logs with user, exercise and category details.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 23: Display meals with user details.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 24: Display exercises burning more than the average calories per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 25: Find users who have logged at least one workout.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 26: Find exercises that have never been logged in any workout.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 27: Find users with pending workout plans.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 28: Display exercises for which at least one muscle mapping exists using EXISTS.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 29: Display overdue pending workout plans and calculate days elapsed.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 30: Display workout plans with readable status labels using CASE.</span><span class="toc-dots"></span><span>Sec 4</span></div>
 
 <div class="toc-row main"><span>5. Conclusion and Future Enhancements</span><span class="toc-dots"></span><span>Sec 5</span></div>
-<div class="toc-row main"><span>Annexure A: Project Details (Evaluation Notice)</span><span class="toc-dots"></span><span>App A</span></div>
 
 <!-- SECTION 1: INTRODUCTION -->
 <div class="page-break"></div>
@@ -598,7 +598,7 @@
 </table>
 
 <!-- SECTION 4: USE CASES -->
-<div class="page-break"></div>
+<div style="margin-top: 18px;"></div>
 <h2>4. Use Cases (Problem Statements)</h2>
 
     <div class="use-case">
@@ -1203,13 +1203,9 @@
   
 
 <!-- SECTION 5: CONCLUSION -->
-<div class="page-break"></div>
+<div style="margin-top: 18px;"></div>
 <h2>5. Conclusion and Future Enhancements</h2>
 <p>FitMate demonstrates the design and implementation of a normalized relational database for personal fitness, workout planning, and nutrition management. It organizes user profiles, goals, exercises, anatomical muscles, workout schedules, session logs, meals, and hydration records into ten related tables, enforcing referential integrity and domain constraints while supporting comprehensive SQL-based reporting.</p>
 <p>Possible future enhancements include integrating the MySQL backend with the React FitMate frontend via REST APIs, automated TDEE/BMI historical trend tracking, scheduled workout reminder notifications, wearable device calorie-sync pipelines, and role-based trainer/coach access control.</p>
-
-<div class="page-break"></div>
-<h2>Annexure A: Project Details (Evaluation Notice)</h2>
-<p><em>Attach the signed department project evaluation notice / rubric sheet here for final submission.</em></p>
 </body>
 </html>

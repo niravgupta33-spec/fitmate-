@@ -2,10 +2,15 @@
 import axios from 'axios';
 
 const WGER_BASE = import.meta.env.VITE_WGER_API_URL || 'https://wger.de/api/v2';
+const BACKEND_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const api = axios.create({
   baseURL: WGER_BASE,
   params: { format: 'json', language: 2 },
+});
+
+export const backendApi = axios.create({
+  baseURL: BACKEND_BASE,
 });
 
 export const fetchExercises = async (page = 1, limit = 20, category) => {

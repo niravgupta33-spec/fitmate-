@@ -20,7 +20,7 @@ const Register = () => {
     setAuthError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const { errors: validationErrors, isValid } = validateForm(values, {
       name: (v) => validators.name(v),
@@ -31,7 +31,7 @@ const Register = () => {
 
     if (!isValid) { setErrors(validationErrors); return; }
 
-    const result = register(values.name, values.email, values.password);
+    const result = await register(values.name, values.email, values.password);
     if (result.success) {
       navigate('/dashboard', { replace: true });
     } else {
