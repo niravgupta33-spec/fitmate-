@@ -150,16 +150,14 @@ export const FitnessProvider = ({ children }) => {
       date: new Date().toISOString(),
     };
 
-    let added = false;
-    setWorkoutPlans((prev) => {
-      if (prev.some((p) => p.exerciseId === exercise.id && new Date(p.date).toDateString() === new Date().toDateString())) {
-        return prev;
-      }
-      added = true;
-      return [...prev, newItem];
-    });
+    const alreadyExists = workoutPlans.some(
+      (p) => p.exerciseId === exercise.id && new Date(p.date).toDateString() === new Date().toDateString()
+    );
+    if (alreadyExists) return;
 
-    if (added && user?.id) {
+    setWorkoutPlans((prev) => [...prev, newItem]);
+
+    if (user?.id) {
       backendApi
         .post('/plans', {
           userId: user.id,
@@ -174,7 +172,7 @@ export const FitnessProvider = ({ children }) => {
         })
         .catch(() => {});
     }
-  }, [setWorkoutPlans, user?.id]);
+  }, [workoutPlans, setWorkoutPlans, user?.id]);
 
   const removeFromPlan = useCallback((planId) => {
     setWorkoutPlans((prev) => prev.filter((p) => p.id !== planId));

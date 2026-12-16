@@ -12,13 +12,11 @@ const PORT = Number(process.env.PORT) || 5000;
 app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json());
 
-/** Ensure an exercise row exists before inserting into WorkoutPlans / WorkoutLogs. */
-async function ensureExerciseExists(exerciseId, name = 'Custom Exercise', categoryName = 'Chest') {
-  const id = Number(exerciseId);
-  if (Number.isInteger(id) && id > 0) {
-    const [existing] = await pool.query('SELECT exercise_id FROM Exercises WHERE exercise_id = ?', [id]);
-    if (existing.length > 0) return id;
-  }
+/** Ensure an exercise row exists by name (avoids Wger ID collisions with seed IDs 1-20). */
+async function ensureExerciseExists(_exerciseId, name = 'Custom Exercise', categoryName = 'Chest') {
+  const cleanName = (name || 'Custom Exercise').trim().slice(0, 120);
+  const [byName] = await pool.query('SELECT exercise_id FROM Exercises WHERE exercise_name = ? LIMIT 1', [cleanName]);
+  if (byName.length > 0) return byName[0].exercise_id;
 
   let categoryId = 1;
   if (categoryName) {
@@ -26,19 +24,10 @@ async function ensureExerciseExists(exerciseId, name = 'Custom Exercise', catego
     if (cats.length > 0) categoryId = cats[0].category_id;
   }
 
-  if (Number.isInteger(id) && id > 0) {
-    await pool.query(
-      `INSERT IGNORE INTO Exercises (exercise_id, exercise_name, category_id, difficulty, calories_per_min, equipment, description)
-       VALUES (?, ?, ?, 'Intermediate', 6.50, 'Bodyweight', 'Synced from FitMate app')`,
-      [id, name, categoryId]
-    );
-    return id;
-  }
-
   const [res] = await pool.query(
     `INSERT INTO Exercises (exercise_name, category_id, difficulty, calories_per_min, equipment, description)
-     VALUES (?, ?, 'Intermediate', 6.50, 'Bodyweight', 'Logged from FitMate app')`,
-    [name, categoryId]
+     VALUES (?, ?, 'Intermediate', 6.50, 'Bodyweight', 'Synced from FitMate app')`,
+    [cleanName, categoryId]
   );
   return res.insertId;
 }
