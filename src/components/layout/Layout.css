@@ -128,6 +128,10 @@
 }
 
 @media (max-width: 768px) {
+  .navbar-inner {
+    padding: 0 var(--space-md);
+  }
+
   .mobile-menu-btn {
     display: flex;
   }
@@ -145,6 +149,7 @@
     transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
+    overflow-y: auto;
     transition: transform var(--transition-base), visibility var(--transition-base);
     z-index: 499;
   }
@@ -162,11 +167,13 @@
   }
 
   .navbar-actions {
-    display: none;
+    margin-left: auto;
+    margin-right: var(--space-xs);
   }
 
-  .navbar-links.open ~ .navbar-actions {
-    display: flex;
+  .navbar-actions .btn,
+  .navbar-actions .navbar-user {
+    display: none;
   }
 }
 

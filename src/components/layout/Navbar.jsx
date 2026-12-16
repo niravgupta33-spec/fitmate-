@@ -44,6 +44,24 @@ const Navbar = () => {
                 <NavLink to="/register" className="nav-link" onClick={() => setMenuOpen(false)}>Sign Up</NavLink>
               </>
             )}
+            {menuOpen && isAuthenticated && (
+              <>
+                <NavLink to="/profile" className="nav-link" onClick={() => setMenuOpen(false)}>
+                  Profile ({user?.name?.split(' ')[0] || 'User'})
+                </NavLink>
+                <button
+                  type="button"
+                  className="nav-link"
+                  style={{ textAlign: 'left', background: 'none', color: 'var(--color-danger)' }}
+                  onClick={() => {
+                    logout();
+                    setMenuOpen(false);
+                  }}
+                >
+                  Log Out
+                </button>
+              </>
+            )}
           </div>
 
           <div className="navbar-actions">
