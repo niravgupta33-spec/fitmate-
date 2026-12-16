@@ -22,7 +22,7 @@ const Login = () => {
     setAuthError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const { errors: validationErrors, isValid } = validateForm(values, {
       email: (v) => validators.email(v),
@@ -31,7 +31,7 @@ const Login = () => {
 
     if (!isValid) { setErrors(validationErrors); return; }
 
-    const result = login(values.email, values.password);
+    const result = await login(values.email, values.password);
     if (result.success) {
       navigate(from, { replace: true });
     } else {

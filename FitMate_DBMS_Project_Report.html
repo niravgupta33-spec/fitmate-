@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>FitMate — Database Management System Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 16mm 15mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    color: #111827;
+    font-size: 10.8pt;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+
+  /* Cover Page */
+  .cover {
+    text-align: center;
+    padding-top: 28px;
+  }
+  .cover h1 { font-size: 26pt; margin: 0 0 18px 0; font-weight: bold; }
+  .cover .sem { font-size: 16pt; margin: 10px 0 18px 0; }
+  .cover .proj-title { font-size: 20pt; font-weight: bold; margin: 12px 0 6px 0; color: #1e4d5c; }
+  .cover .proj-sub { font-size: 14pt; margin: 0 0 36px 0; }
+  .uni-badge {
+    display: inline-block;
+    border: 2px solid #c8102e;
+    padding: 14px 28px;
+    margin: 24px 0 46px 0;
+    font-family: Arial, sans-serif;
+  }
+  .uni-badge .cu { font-size: 22pt; font-weight: 900; letter-spacing: 1px; color: #111; }
+  .uni-badge .un { font-size: 12pt; letter-spacing: 4px; color: #c8102e; font-weight: bold; }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    margin: 30px 24px 54px 24px;
+    font-size: 11pt;
+  }
+  .cover-meta h4 { margin: 0 0 8px 0; font-size: 12pt; }
+  .cover-footer {
+    margin-top: 40px;
+    font-weight: bold;
+    font-size: 11.5pt;
+    line-height: 1.5;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 14pt;
+    margin: 12px 0 6px 0;
+    border-bottom: 1.5px solid #1e4d5c;
+    padding-bottom: 3px;
+    color: #0f172a;
+  }
+  h3 { font-size: 11.8pt; margin: 10px 0 4px 0; color: #111827; }
+  h4 { font-size: 11pt; margin: 8px 0 3px 0; color: #1e4d5c; }
+  p { margin: 4px 0 7px 0; text-align: justify; }
+  ul { margin: 4px 0 7px 20px; }
+  li { margin-bottom: 2px; }
+
+  /* TOC */
+  .toc-row { display: flex; align-items: baseline; margin: 1.5px 0; font-size: 10pt; line-height: 1.3; }
+  .toc-row.main { font-weight: bold; margin-top: 5px; }
+  .toc-row.sub { padding-left: 16px; }
+  .toc-row.sub2 { padding-left: 30px; font-size: 9.2pt; }
+  .toc-dots { flex: 1; border-bottom: 1px dotted #94a3b8; margin: 0 6px; }
+
+  /* Tables */
+  .table-caption { text-align: center; font-size: 9.5pt; font-weight: bold; margin: 6px 0 3px 0; color: #334155; page-break-after: avoid; break-after: avoid; }
+  .fig-caption { text-align: center; font-size: 9.5pt; margin: 4px 0 10px 0; color: #334155; page-break-before: avoid; break-before: avoid; }
+  table.std-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0 10px 0;
+    font-size: 9.5pt;
+  }
+  table.std-table th {
+    background: #1e4d5c;
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 7px;
+    border: 1px solid #cbd5e1;
+  }
+  table.std-table td {
+    padding: 3.5px 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  table.std-table tbody tr:nth-child(even) { background: #f1f5f9; }
+
+  /* ER Diagram */
+  .er-wrap { text-align: center; margin: 6px 0; }
+  .er-svg { width: 100%; max-width: 625px; height: auto; border: 1px solid #e2e8f0; background: #fafafa; }
+
+  /* Use Cases & MySQL Result Grid */
+  .use-case { margin-bottom: 14px; }
+  h2, h3, .sql-label, pre.sql-box, .interp, .result-grid-bar, thead { page-break-after: avoid; break-after: avoid; }
+  pre.sql-box, table.result-grid tr, table.std-table tr { page-break-inside: avoid; break-inside: avoid; }
+  .sql-label { font-weight: bold; margin: 4px 0 2px 0; }
+  pre.sql-box {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.5pt;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #1e4d5c;
+    padding: 7px 10px;
+    white-space: pre-wrap;
+    margin: 2px 0 6px 0;
+  }
+  .interp { font-size: 10.5pt; margin: 4px 0 8px 0; }
+  .result-grid-wrap {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    margin: 6px auto 2px auto;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.5pt;
+  }
+  .result-grid-bar {
+    background: #e2e8f0;
+    padding: 3px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: #334155;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  table.result-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+  }
+  table.result-grid th {
+    background: #f1f5f9;
+    color: #0f172a;
+    text-align: left;
+    padding: 3px 6px;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+  }
+  table.result-grid td {
+    padding: 3px 6px;
+    border: 1px solid #e2e8f0;
+  }
+  table.result-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  .null-cell { color: #94a3b8; font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="cover">
+  <h1>Database Management System</h1>
+  <div class="sem">Semester-III (Batch-2025)</div>
+  <div class="proj-title">FitMate</div>
+  <div class="proj-sub">(Personal Fitness, Workout &amp; Nutrition Management System)</div>
+
+  <div class="uni-badge">
+    <div class="cu">CHITKARA</div>
+    <div class="un">UNIVERSITY</div>
+  </div>
+
+  <div class="cover-meta">
+    <div>
+      <h4>Supervised By:</h4>
+      <div>Faculty Name: Mrs. Niharika Ma'am</div>
+      <div style="padding-left: 96px;">Mr. Nitin Sir</div>
+    </div>
+    <div>
+      <h4>Submitted By:</h4>
+      <div>Name: Nirav Gupta</div>
+      <div>Navdeep Guliani</div>
+      <div style="margin-top: 12px;"><strong>Group – 3G5</strong></div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    Department of Computer Science and Engineering<br/>
+    Chitkara University Institute of Engineering &amp; Technology,<br/>
+    Chitkara University, Punjab
+  </div>
+</div>
+
+<!-- PAGE 2: TABLE OF CONTENTS -->
+<div class="page-break"></div>
+<h2>Table of Contents</h2>
+<div class="toc-row main"><span>1. Introduction</span><span class="toc-dots"></span><span>Sec 1</span></div>
+<div class="toc-row sub"><span>1.1 Project Overview</span><span class="toc-dots"></span><span>Sec 1</span></div>
+<div class="toc-row sub"><span>1.2 Learning Outcomes</span><span class="toc-dots"></span><span>Sec 1</span></div>
+<div class="toc-row sub"><span>1.3 Scope and Functional Requirements</span><span class="toc-dots"></span><span>Sec 1</span></div>
+
+<div class="toc-row main"><span>2. E-R Diagram</span><span class="toc-dots"></span><span>Sec 2</span></div>
+<div class="toc-row sub"><span>2.1 Business Rules</span><span class="toc-dots"></span><span>Sec 2</span></div>
+<div class="toc-row sub"><span>2.2 ER Diagram</span><span class="toc-dots"></span><span>Sec 2</span></div>
+<div class="toc-row sub"><span>2.3 Entities and Relationships</span><span class="toc-dots"></span><span>Sec 2</span></div>
+
+<div class="toc-row main"><span>3. Database Schema</span><span class="toc-dots"></span><span>Sec 3</span></div>
+<div class="toc-row sub"><span>3.1 Normalization</span><span class="toc-dots"></span><span>Sec 3</span></div>
+<div class="toc-row sub"><span>3.2 Relational Schema and Data Dictionary</span><span class="toc-dots"></span><span>Sec 3</span></div>
+<div class="toc-row sub"><span>3.3 MySQL Implementation and Sample Data</span><span class="toc-dots"></span><span>Sec 3</span></div>
+
+<div class="toc-row main"><span>4. Use Cases (Problem Statements)</span><span class="toc-dots"></span><span>Sec 4</span></div>
+<div class="toc-row sub2"><span>Use Case 1: Display all exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 2: Display exercise name, equipment and calories burned per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 3: Display exercises burning more than 8 calories per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 4: Display meals with more than 500 calories.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 5: Display active users.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 6: Display exercises in ascending order of calories per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 7: Display the five highest calorie-burning exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 8: Display unique equipment types.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 9: Find exercises whose names contain the word 'Press'.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 10: Display users whose names start with 'A'.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 11: Count the total number of exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 12: Calculate the average calories per minute across all exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 13: Find the maximum and minimum meal calories.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 14: Calculate the total calories burned across all logged workouts.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 15: Count users grouped by account status.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 16: Count exercises in each category.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 17: Display categories having more than 2 exercises.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 18: Calculate average calories per minute category-wise.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 19: Display exercises with category names.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 20: Display exercises and their targeted muscles.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 21: Display pending workout plans with user and exercise details.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 22: Display workout logs with user, exercise and category details.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 23: Display meals with user details.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 24: Display exercises burning more than the average calories per minute.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 25: Find users who have logged at least one workout.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 26: Find exercises that have never been logged in any workout.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 27: Find users with pending workout plans.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 28: Display exercises for which at least one muscle mapping exists using EXISTS.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 29: Display overdue pending workout plans and calculate days elapsed.</span><span class="toc-dots"></span><span>Sec 4</span></div><div class="toc-row sub2"><span>Use Case 30: Display workout plans with readable status labels using CASE.</span><span class="toc-dots"></span><span>Sec 4</span></div>
+
+<div class="toc-row main"><span>5. Conclusion and Future Enhancements</span><span class="toc-dots"></span><span>Sec 5</span></div>
+
+<!-- SECTION 1: INTRODUCTION -->
+<div class="page-break"></div>
+<h2>1. Introduction</h2>
+<h3>1.1 Project Overview</h3>
+<p><strong>Business Scenario.</strong> FitMate is a personal fitness, workout, and nutrition management system that tracks registered users, personalized calorie/macro goals, exercise categories, anatomical muscles, exercise libraries, scheduled workout plans, completed workout logs, daily meals, and hydration records. The system is designed to maintain reliable records of fitness routines and dietary intake.</p>
+<p><strong>Objective.</strong> Design and implement a relational MySQL database for personal fitness and nutrition management, including user profiling, goal setting, exercise-muscle mapping, workout planning, session logging, meal macro tracking, hydration logging, and analytical reporting.</p>
+<p><strong>Scope and Safety.</strong> This is an academic database project aligned with the FitMate web application domain. Sample data is fictional. The project focuses on relational database design, normalization, constraints, and SQL operations.</p>
+
+<h3>1.2 Learning Outcomes</h3>
+<ul>
+  <li>Translate fitness and nutrition tracking workflows into database requirements and an ER model.</li>
+  <li>Design relational schemas using primary keys, foreign keys, unique constraints, and CHECK constraints.</li>
+  <li>Implement DDL, DML, SELECT queries, joins, aggregate functions, subqueries, date functions, and CASE expressions.</li>
+  <li>Model users, goals, exercises, targeted muscles, workout plans, workout logs, meals, and water logs consistently.</li>
+  <li>Generate analytical reports for calorie expenditure, macro intake, category distribution, and overdue workout plans.</li>
+  <li>Apply normalization principles (1NF, 2NF, 3NF) to eliminate redundancy and maintain data integrity.</li>
+</ul>
+
+<h3>1.3 Scope and Functional Requirements</h3>
+<p class="table-caption">Table 1: Module-wise scope and functional requirements of FitMate</p>
+<table class="std-table">
+  <thead><tr><th>Module</th><th>Functional Requirements</th></tr></thead>
+  <tbody>
+    <tr><td>User Management</td><td>Maintain user profiles, credentials, demographics, registration date, and account status.</td></tr>
+    <tr><td>Goal Management</td><td>Store personalized daily calorie, protein, water, and weekly workout targets per user.</td></tr>
+    <tr><td>Exercise Catalogue</td><td>Store exercise name, category, difficulty, calories per minute, equipment, and description.</td></tr>
+    <tr><td>Category Management</td><td>Classify exercises into muscle-group and training categories.</td></tr>
+    <tr><td>Muscle Mapping</td><td>Maintain anatomical muscles and support many-to-many primary/secondary targeting per exercise.</td></tr>
+    <tr><td>Workout Planner</td><td>Allow users to schedule exercises with target sets, reps, planned date, and completion status.</td></tr>
+    <tr><td>Workout Logging</td><td>Record completed workout duration, calories burned, intensity, date, and session notes.</td></tr>
+    <tr><td>Nutrition Tracking</td><td>Log meals with meal type, calories, protein, carbohydrates, fats, and date.</td></tr>
+    <tr><td>Hydration Tracking</td><td>Record daily water intake in glasses per user.</td></tr>
+    <tr><td>Reports &amp; Analytics</td><td>Summarize exercise distribution, total calories burned, macro ranges, and pending/overdue plans.</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 2: E-R DIAGRAM -->
+<div class="page-break"></div>
+<h2>2. E-R Diagram</h2>
+<h3>2.1 Business Rules</h3>
+<ul>
+  <li>Every user, goal, category, muscle, exercise, workout plan, workout log, meal, and water log has a unique identifier.</li>
+  <li>User emails, category names, and muscle names are unique across their respective tables.</li>
+  <li>Each user has at most one active goal configuration in <code>UserGoals</code> (enforced via UNIQUE <code>user_id</code>).</li>
+  <li>Each exercise belongs to a valid category in <code>ExerciseCategories</code>.</li>
+  <li>An exercise can target multiple muscles and a muscle can be targeted by multiple exercises; <code>ExerciseMuscles</code> resolves this many-to-many relationship with a primary/secondary role.</li>
+  <li>A workout plan and workout log must each reference a valid user and a valid exercise.</li>
+  <li>Meals and water logs must reference a valid user and record non-negative nutritional/hydration quantities.</li>
+  <li>Numeric metrics (calories, macros, duration, sets, reps) use non-negative CHECK constraints.</li>
+  <li>Status and categorical fields (<code>user_status</code>, <code>goal_type</code>, <code>difficulty</code>, <code>role</code>, <code>plan_status</code>, <code>intensity</code>, <code>meal_type</code>) are restricted via CHECK constraints.</li>
+</ul>
+
+<h3>2.2 ER Diagram</h3>
+<div class="er-wrap">
+<svg viewBox="0 0 1060 660" xmlns="http://www.w3.org/2000/svg" class="er-svg">
+  <defs>
+    <style>
+      .ent-box { fill: #ffffff; stroke: #2c5f72; stroke-width: 1.5; rx: 4; }
+      .ent-hdr { fill: #1e4d5c; }
+      .ent-hdr-junc { fill: #5b4b8a; }
+      .ent-title { font: bold 11px Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+      .attr { font: 10px Consolas, monospace; fill: #1f2937; }
+      .pk { font: bold 9px Arial, sans-serif; fill: #b45309; }
+      .rel-line { stroke: #475569; stroke-width: 1.4; fill: none; }
+      .rel-lbl { font: italic 10px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .card-lbl { font: bold 10px Arial, sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <!-- Relationship Lines -->
+  <!-- Users to UserGoals -->
+  <line x1="120" y1="220" x2="120" y2="175" class="rel-line"/>
+  <text x="148" y="202" class="rel-lbl">sets (1:1)</text>
+  <text x="108" y="214" class="card-lbl">1</text>
+  <text x="108" y="188" class="card-lbl">1</text>
+
+  <!-- Users to WorkoutPlans -->
+  <line x1="220" y1="280" x2="295" y2="280" class="rel-line"/>
+  <text x="257" y="272" class="rel-lbl">schedules (1:M)</text>
+
+  <!-- Users to WorkoutLogs -->
+  <line x1="220" y1="335" x2="295" y2="435" class="rel-line"/>
+  <text x="242" y="400" class="rel-lbl">logs (1:M)</text>
+
+  <!-- Users to Meals -->
+  <line x1="120" y1="395" x2="120" y2="465" class="rel-line"/>
+  <text x="155" y="435" class="rel-lbl">tracks (1:M)</text>
+
+  <!-- Users to WaterLogs -->
+  <line x1="220" y1="370" x2="295" y2="575" class="rel-line"/>
+  <text x="242" y="510" class="rel-lbl">hydrates (1:M)</text>
+
+  <!-- ExerciseCategories to Exercises -->
+  <line x1="900" y1="120" x2="900" y2="185" class="rel-line"/>
+  <text x="942" y="156" class="rel-lbl">classifies (1:M)</text>
+
+  <!-- Exercises to ExerciseMuscles -->
+  <line x1="785" y1="225" x2="720" y2="225" class="rel-line"/>
+  <text x="752" y="218" class="rel-lbl">targets</text>
+
+  <!-- Muscles to ExerciseMuscles -->
+  <line x1="630" y1="150" x2="630" y2="185" class="rel-line"/>
+  <text x="666" y="171" class="rel-lbl">engaged_in</text>
+
+  <!-- Exercises to WorkoutPlans -->
+  <line x1="785" y1="305" x2="480" y2="305" class="rel-line"/>
+  <text x="632" y="298" class="rel-lbl">planned_in (1:M)</text>
+
+  <!-- Exercises to WorkoutLogs -->
+  <line x1="785" y1="345" x2="480" y2="450" class="rel-line"/>
+  <text x="645" y="418" class="rel-lbl">recorded_in (1:M)</text>
+
+  <!-- 1. UserGoals -->
+  <g transform="translate(20, 15)">
+    <rect width="200" height="160" class="ent-box"/>
+    <rect width="200" height="22" class="ent-hdr"/>
+    <text x="100" y="15" class="ent-title">USERGOALS</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>goal_id (INT)</text>
+    <text x="10" y="55" class="attr"><tspan class="pk">FK </tspan>user_id (INT, UNIQUE)</text>
+    <text x="10" y="72" class="attr">daily_calories (INT)</text>
+    <text x="10" y="89" class="attr">daily_protein (INT)</text>
+    <text x="10" y="106" class="attr">weekly_workouts (TINYINT)</text>
+    <text x="10" y="123" class="attr">daily_water_glasses (TINYINT)</text>
+    <text x="10" y="140" class="attr">goal_type (VARCHAR)</text>
+  </g>
+
+  <!-- 2. Users -->
+  <g transform="translate(20, 220)">
+    <rect width="200" height="175" class="ent-box"/>
+    <rect width="200" height="22" class="ent-hdr"/>
+    <text x="100" y="15" class="ent-title">USERS</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>user_id (INT)</text>
+    <text x="10" y="55" class="attr">user_name (VARCHAR)</text>
+    <text x="10" y="72" class="attr">email (VARCHAR, UNIQUE)</text>
+    <text x="10" y="89" class="attr">password_hash (VARCHAR)</text>
+    <text x="10" y="106" class="attr">gender (VARCHAR)</text>
+    <text x="10" y="123" class="attr">age (TINYINT)</text>
+    <text x="10" y="140" class="attr">joined_date (DATE)</text>
+    <text x="10" y="157" class="attr">user_status (VARCHAR)</text>
+  </g>
+
+  <!-- 3. Meals -->
+  <g transform="translate(20, 465)">
+    <rect width="200" height="170" class="ent-box"/>
+    <rect width="200" height="22" class="ent-hdr"/>
+    <text x="100" y="15" class="ent-title">MEALS</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>meal_id (INT)</text>
+    <text x="10" y="55" class="attr"><tspan class="pk">FK </tspan>user_id (INT)</text>
+    <text x="10" y="72" class="attr">meal_name (VARCHAR)</text>
+    <text x="10" y="89" class="attr">meal_type (VARCHAR)</text>
+    <text x="10" y="106" class="attr">calories (INT)</text>
+    <text x="10" y="123" class="attr">protein_g / carbs_g / fat_g</text>
+    <text x="10" y="140" class="attr">meal_date (DATE)</text>
+  </g>
+
+  <!-- 4. WaterLogs -->
+  <g transform="translate(295, 535)">
+    <rect width="185" height="105" class="ent-box"/>
+    <rect width="185" height="22" class="ent-hdr"/>
+    <text x="92" y="15" class="ent-title">WATERLOGS</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>water_id (INT)</text>
+    <text x="10" y="55" class="attr"><tspan class="pk">FK </tspan>user_id (INT)</text>
+    <text x="10" y="72" class="attr">glasses_count (TINYINT)</text>
+    <text x="10" y="89" class="attr">log_date (DATE)</text>
+  </g>
+
+  <!-- 5. Muscles -->
+  <g transform="translate(535, 35)">
+    <rect width="185" height="115" class="ent-box"/>
+    <rect width="185" height="22" class="ent-hdr"/>
+    <text x="92" y="15" class="ent-title">MUSCLES</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>muscle_id (INT)</text>
+    <text x="10" y="55" class="attr">muscle_name (VARCHAR)</text>
+    <text x="10" y="72" class="attr">muscle_group (VARCHAR)</text>
+  </g>
+
+  <!-- 6. ExerciseCategories -->
+  <g transform="translate(785, 15)">
+    <rect width="235" height="105" class="ent-box"/>
+    <rect width="235" height="22" class="ent-hdr"/>
+    <text x="117" y="15" class="ent-title">EXERCISECATEGORIES</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>category_id (INT)</text>
+    <text x="10" y="55" class="attr">category_name (VARCHAR)</text>
+    <text x="10" y="72" class="attr">description (VARCHAR)</text>
+  </g>
+
+  <!-- 7. ExerciseMuscles -->
+  <g transform="translate(535, 185)">
+    <rect width="185" height="80" class="ent-box"/>
+    <rect width="185" height="22" class="ent-hdr-junc"/>
+    <text x="92" y="15" class="ent-title">EXERCISEMUSCLES</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK,FK </tspan>exercise_id (INT)</text>
+    <text x="10" y="55" class="attr"><tspan class="pk">PK,FK </tspan>muscle_id (INT)</text>
+    <text x="10" y="72" class="attr">role (VARCHAR)</text>
+  </g>
+
+  <!-- 8. Exercises -->
+  <g transform="translate(785, 185)">
+    <rect width="235" height="175" class="ent-box"/>
+    <rect width="235" height="22" class="ent-hdr"/>
+    <text x="117" y="15" class="ent-title">EXERCISES</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>exercise_id (INT)</text>
+    <text x="10" y="55" class="attr">exercise_name (VARCHAR)</text>
+    <text x="10" y="72" class="attr"><tspan class="pk">FK </tspan>category_id (INT)</text>
+    <text x="10" y="89" class="attr">difficulty (VARCHAR)</text>
+    <text x="10" y="106" class="attr">calories_per_min (DECIMAL)</text>
+    <text x="10" y="123" class="attr">equipment (VARCHAR)</text>
+    <text x="10" y="140" class="attr">description (VARCHAR)</text>
+  </g>
+
+  <!-- 9. WorkoutPlans -->
+  <g transform="translate(295, 210)">
+    <rect width="185" height="150" class="ent-box"/>
+    <rect width="185" height="22" class="ent-hdr"/>
+    <text x="92" y="15" class="ent-title">WORKOUTPLANS</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>plan_id (INT)</text>
+    <text x="10" y="55" class="attr"><tspan class="pk">FK </tspan>user_id (INT)</text>
+    <text x="10" y="72" class="attr"><tspan class="pk">FK </tspan>exercise_id (INT)</text>
+    <text x="10" y="89" class="attr">sets / reps (TINYINT)</text>
+    <text x="10" y="106" class="attr">planned_date (DATE)</text>
+    <text x="10" y="123" class="attr">plan_status (VARCHAR)</text>
+  </g>
+
+  <!-- 10. WorkoutLogs -->
+  <g transform="translate(295, 385)">
+    <rect width="185" height="130" class="ent-box"/>
+    <rect width="185" height="22" class="ent-hdr"/>
+    <text x="92" y="15" class="ent-title">WORKOUTLOGS</text>
+    <text x="10" y="38" class="attr"><tspan class="pk">PK </tspan>log_id (INT)</text>
+    <text x="10" y="55" class="attr"><tspan class="pk">FK </tspan>user_id (INT)</text>
+    <text x="10" y="72" class="attr"><tspan class="pk">FK </tspan>exercise_id (INT)</text>
+    <text x="10" y="89" class="attr">duration_min / calories_burned</text>
+    <text x="10" y="106" class="attr">intensity / workout_date</text>
+  </g>
+</svg>
+</div>
+<div class="fig-caption">Figure 1: ER diagram of the FitMate database</div>
+
+<h3>2.3 Entities and Relationships</h3>
+<p>The ER diagram represents the entities, attributes, primary keys, foreign keys, and relationship cardinalities of FitMate. The implemented database contains ten tables:</p>
+<ul>
+  <li>Users, UserGoals, ExerciseCategories, Muscles, Exercises, ExerciseMuscles, WorkoutPlans, WorkoutLogs, Meals, WaterLogs.</li>
+</ul>
+<p><strong>Relationships:</strong> Users 1:1 UserGoals; ExerciseCategories 1:M Exercises; Exercises M:N Muscles through ExerciseMuscles; Users 1:M WorkoutPlans; Exercises 1:M WorkoutPlans; Users 1:M WorkoutLogs; Exercises 1:M WorkoutLogs; Users 1:M Meals; Users 1:M WaterLogs.</p>
+
+<!-- SECTION 3: DATABASE SCHEMA -->
+<div class="page-break"></div>
+<h2>3. Database Schema</h2>
+<h3>3.1 Normalization</h3>
+<p><strong>First Normal Form (1NF):</strong> 1NF requires atomic values, no repeating groups, and uniquely identifiable records. In FitMate, targeted muscles are not stored as a comma-separated list inside <code>Exercises</code>. Instead, the <code>ExerciseMuscles</code> junction table stores each exercise-muscle association as a separate atomic row.</p>
+<p><strong>Second Normal Form (2NF):</strong> 2NF requires 1NF and no partial dependency on part of a composite key. <code>ExerciseMuscles</code> uses a composite primary key <code>(exercise_id, muscle_id)</code>. Exercise-specific attributes are stored in <code>Exercises</code> and muscle-specific attributes in <code>Muscles</code>, while only the relationship-specific <code>role</code> depends on the full composite key.</p>
+<p><strong>Third Normal Form (3NF):</strong> 3NF requires 2NF and no transitive dependencies. Category names and descriptions are stored in <code>ExerciseCategories</code> rather than repeated in every <code>Exercises</code> row. <code>Exercises</code> references <code>category_id</code>, and category details depend solely on the category key.</p>
+<p><strong>Normalization Conclusion:</strong> The database is structured in 3NF to eliminate redundant data, improve consistency, and prevent insertion, update, and deletion anomalies.</p>
+
+<h3>3.2 Relational Schema and Data Dictionary</h3>
+
+    <h4>Users</h4>
+    <p class="table-caption">Table 2: Data dictionary of the Users table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>user_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique user identifier</td></tr><tr><td><code>user_name</code></td><td>VARCHAR(100)</td><td>NOT NULL</td><td>User full name</td></tr><tr><td><code>email</code></td><td>VARCHAR(150)</td><td>UNIQUE, NOT NULL</td><td>Registered email address</td></tr><tr><td><code>password_hash</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Hashed account password</td></tr><tr><td><code>gender</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Male, Female or Other</td></tr><tr><td><code>age</code></td><td>TINYINT UNSIGNED</td><td>CHECK</td><td>User age (13 to 120)</td></tr><tr><td><code>joined_date</code></td><td>DATE</td><td>NOT NULL</td><td>Account registration date</td></tr><tr><td><code>user_status</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Active, Inactive or Suspended</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>UserGoals</h4>
+    <p class="table-caption">Table 3: Data dictionary of the UserGoals table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>goal_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique goal record identifier</td></tr><tr><td><code>user_id</code></td><td>INT</td><td>FK, UNIQUE</td><td>References Users (1:1 profile goal)</td></tr><tr><td><code>daily_calories</code></td><td>INT</td><td>CHECK (>= 800)</td><td>Daily calorie intake target</td></tr><tr><td><code>daily_protein</code></td><td>INT</td><td>CHECK (>= 20)</td><td>Daily protein target in grams</td></tr><tr><td><code>weekly_workouts</code></td><td>TINYINT</td><td>CHECK (1..14)</td><td>Weekly workout session target</td></tr><tr><td><code>daily_water_glasses</code></td><td>TINYINT</td><td>CHECK (1..30)</td><td>Daily hydration target in glasses</td></tr><tr><td><code>goal_type</code></td><td>VARCHAR(30)</td><td>CHECK</td><td>Lose Weight, Maintain Weight or Gain Muscle</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>ExerciseCategories</h4>
+    <p class="table-caption">Table 4: Data dictionary of the ExerciseCategories table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>category_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique category identifier</td></tr><tr><td><code>category_name</code></td><td>VARCHAR(80)</td><td>UNIQUE, NOT NULL</td><td>Muscle group or training category</td></tr><tr><td><code>description</code></td><td>VARCHAR(255)</td><td>—</td><td>Category description</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>Muscles</h4>
+    <p class="table-caption">Table 5: Data dictionary of the Muscles table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>muscle_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique muscle identifier</td></tr><tr><td><code>muscle_name</code></td><td>VARCHAR(100)</td><td>UNIQUE, NOT NULL</td><td>Anatomical muscle name</td></tr><tr><td><code>muscle_group</code></td><td>VARCHAR(60)</td><td>NOT NULL</td><td>Broader body region</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>Exercises</h4>
+    <p class="table-caption">Table 6: Data dictionary of the Exercises table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>exercise_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique exercise identifier</td></tr><tr><td><code>exercise_name</code></td><td>VARCHAR(120)</td><td>NOT NULL</td><td>Exercise title</td></tr><tr><td><code>category_id</code></td><td>INT</td><td>FK</td><td>References ExerciseCategories</td></tr><tr><td><code>difficulty</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Beginner, Intermediate or Advanced</td></tr><tr><td><code>calories_per_min</code></td><td>DECIMAL(5,2)</td><td>CHECK (>= 0)</td><td>Estimated calories burned per minute</td></tr><tr><td><code>equipment</code></td><td>VARCHAR(80)</td><td>NOT NULL</td><td>Required equipment or Bodyweight</td></tr><tr><td><code>description</code></td><td>VARCHAR(255)</td><td>—</td><td>Exercise execution summary</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>ExerciseMuscles</h4>
+    <p class="table-caption">Table 7: Data dictionary of the ExerciseMuscles table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>exercise_id</code></td><td>INT</td><td>PK / FK</td><td>References Exercises; composite key</td></tr><tr><td><code>muscle_id</code></td><td>INT</td><td>PK / FK</td><td>References Muscles; composite key</td></tr><tr><td><code>role</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Primary or Secondary muscle involvement</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>WorkoutPlans</h4>
+    <p class="table-caption">Table 8: Data dictionary of the WorkoutPlans table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>plan_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique planned exercise identifier</td></tr><tr><td><code>user_id</code></td><td>INT</td><td>FK</td><td>References Users</td></tr><tr><td><code>exercise_id</code></td><td>INT</td><td>FK</td><td>References Exercises</td></tr><tr><td><code>sets</code></td><td>TINYINT</td><td>CHECK (>= 1)</td><td>Planned number of sets</td></tr><tr><td><code>reps</code></td><td>TINYINT</td><td>CHECK (>= 1)</td><td>Planned repetitions or seconds</td></tr><tr><td><code>planned_date</code></td><td>DATE</td><td>NOT NULL</td><td>Scheduled workout date</td></tr><tr><td><code>plan_status</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Pending, Completed or Skipped</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>WorkoutLogs</h4>
+    <p class="table-caption">Table 9: Data dictionary of the WorkoutLogs table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>log_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique workout log identifier</td></tr><tr><td><code>user_id</code></td><td>INT</td><td>FK</td><td>References Users</td></tr><tr><td><code>exercise_id</code></td><td>INT</td><td>FK</td><td>References Exercises</td></tr><tr><td><code>duration_min</code></td><td>INT</td><td>CHECK (> 0)</td><td>Session duration in minutes</td></tr><tr><td><code>calories_burned</code></td><td>DECIMAL(6,2)</td><td>CHECK (>= 0)</td><td>Total calories burned in session</td></tr><tr><td><code>intensity</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Low, Moderate or High</td></tr><tr><td><code>workout_date</code></td><td>DATE</td><td>NOT NULL</td><td>Date workout was performed</td></tr><tr><td><code>notes</code></td><td>VARCHAR(255)</td><td>—</td><td>Optional session notes</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>Meals</h4>
+    <p class="table-caption">Table 10: Data dictionary of the Meals table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>meal_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique meal record identifier</td></tr><tr><td><code>user_id</code></td><td>INT</td><td>FK</td><td>References Users</td></tr><tr><td><code>meal_name</code></td><td>VARCHAR(120)</td><td>NOT NULL</td><td>Meal or food item name</td></tr><tr><td><code>meal_type</code></td><td>VARCHAR(20)</td><td>CHECK</td><td>Breakfast, Lunch, Dinner or Snack</td></tr><tr><td><code>calories</code></td><td>INT</td><td>CHECK (>= 0)</td><td>Total calories (kcal)</td></tr><tr><td><code>protein_g</code></td><td>DECIMAL(6,2)</td><td>CHECK (>= 0)</td><td>Protein in grams</td></tr><tr><td><code>carbs_g</code></td><td>DECIMAL(6,2)</td><td>CHECK (>= 0)</td><td>Carbohydrates in grams</td></tr><tr><td><code>fat_g</code></td><td>DECIMAL(6,2)</td><td>CHECK (>= 0)</td><td>Fats in grams</td></tr><tr><td><code>meal_date</code></td><td>DATE</td><td>NOT NULL</td><td>Date meal was logged</td></tr>
+      </tbody>
+    </table>
+  
+    <h4>WaterLogs</h4>
+    <p class="table-caption">Table 11: Data dictionary of the WaterLogs table</p>
+    <table class="std-table">
+      <thead>
+        <tr><th>Column</th><th>Data Type</th><th>Key / Constraint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>water_id</code></td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>Unique water intake log identifier</td></tr><tr><td><code>user_id</code></td><td>INT</td><td>FK</td><td>References Users</td></tr><tr><td><code>glasses_count</code></td><td>TINYINT</td><td>CHECK (>= 1)</td><td>Number of water glasses logged</td></tr><tr><td><code>log_date</code></td><td>DATE</td><td>NOT NULL</td><td>Date of hydration log</td></tr>
+      </tbody>
+    </table>
+  
+
+<h3>3.3 MySQL Implementation and Sample Data</h3>
+<p>The database was designed for MySQL Workbench (<code>fitmate_database.sql</code>). Tables were created in dependency order so referenced parent tables exist before dependent child tables. Primary keys, foreign keys, unique constraints, CHECK constraints, and suitable data types were enforced.</p>
+<p class="table-caption">Table 12: Sample data planned and included in each table</p>
+<table class="std-table">
+  <thead><tr><th>Table</th><th>Sample Data Planned / Included</th></tr></thead>
+  <tbody>
+    <tr><td>Users</td><td>15 users</td></tr>
+    <tr><td>UserGoals</td><td>15 user goal profiles</td></tr>
+    <tr><td>ExerciseCategories</td><td>8 categories</td></tr>
+    <tr><td>Muscles</td><td>12 anatomical muscles</td></tr>
+    <tr><td>Exercises</td><td>20 exercises</td></tr>
+    <tr><td>ExerciseMuscles</td><td>25 exercise-muscle mappings</td></tr>
+    <tr><td>WorkoutPlans</td><td>15 planned workout items</td></tr>
+    <tr><td>WorkoutLogs</td><td>20 completed workout logs</td></tr>
+    <tr><td>Meals</td><td>18 meal records</td></tr>
+    <tr><td>WaterLogs</td><td>14 hydration log records</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 4: USE CASES -->
+<div style="margin-top: 18px;"></div>
+<h2>4. Use Cases (Problem Statements)</h2>
+
+    <div class="use-case">
+      <h3>Use Case 1: Display all exercises.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT * FROM Exercises;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Retrieves the complete exercise catalogue stored in FitMate.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 20 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_id</th><th>exercise_name</th><th>category_id</th><th>difficulty</th><th>calories_per_min</th><th>equipment</th><th>description</th></tr></thead>
+        <tbody><tr><td>1</td><td>Barbell Bench Press</td><td>1</td><td>Intermediate</td><td>7.5</td><td>Barbell</td><td>Compound chest press on flat bench</td></tr><tr><td>2</td><td>Push-Ups</td><td>1</td><td>Beginner</td><td>6.8</td><td>Bodyweight</td><td>Classic bodyweight horizontal push</td></tr><tr><td>3</td><td>Incline Dumbbell Press</td><td>1</td><td>Intermediate</td><td>7.2</td><td>Dumbbells</td><td>Upper chest focused dumbbell press</td></tr><tr><td>4</td><td>Pull-Ups</td><td>2</td><td>Intermediate</td><td>8.2</td><td>Pull-Up Bar</td><td>Bodyweight vertical pull for lats</td></tr><tr><td>5</td><td>Barbell Bent-Over Row</td><td>2</td><td>Intermediate</td><td>7.8</td><td>Barbell</td><td>Compound horizontal row for back thickness</td></tr><tr><td>6</td><td>Lat Pulldown</td><td>2</td><td>Beginner</td><td>6</td><td>Cable Machine</td><td>Machine vertical pull targeting lats</td></tr><tr><td>7</td><td>Barbell Back Squat</td><td>3</td><td>Advanced</td><td>9.5</td><td>Barbell</td><td>Primary lower-body compound lift</td></tr><tr><td>8</td><td>Walking Lunges</td><td>3</td><td>Beginner</td><td>8</td><td>Dumbbells</td><td>Unilateral leg strength and balance exercise</td></tr><tr><td>9</td><td>Romanian Deadlift</td><td>3</td><td>Intermediate</td><td>8.4</td><td>Barbell</td><td>Hip-hinge movement for hamstrings and glutes</td></tr><tr><td>10</td><td>Overhead Shoulder Press</td><td>4</td><td>Intermediate</td><td>7</td><td>Barbell</td><td>Standing vertical press for deltoids</td></tr><tr><td>11</td><td>Lateral Raises</td><td>4</td><td>Beginner</td><td>5.2</td><td>Dumbbells</td><td>Isolation raise for lateral deltoids</td></tr><tr><td>12</td><td>Dumbbell Bicep Curl</td><td>5</td><td>Beginner</td><td>4.8</td><td>Dumbbells</td><td>Classic arm flexion isolation</td></tr><tr><td>13</td><td>Tricep Rope Pushdown</td><td>5</td><td>Beginner</td><td>5</td><td>Cable Machine</td><td>Cable isolation for triceps</td></tr><tr><td>14</td><td>Plank Hold</td><td>6</td><td>Beginner</td><td>4.2</td><td>Bodyweight</td><td>Isometric core stability exercise</td></tr><tr><td>15</td><td>Hanging Leg Raises</td><td>6</td><td>Advanced</td><td>6.5</td><td>Pull-Up Bar</td><td>Lower abdominal flexion movement</td></tr><tr><td>16</td><td>Treadmill Running</td><td>7</td><td>Beginner</td><td>11.5</td><td>Treadmill</td><td>Steady-state or interval running</td></tr><tr><td>17</td><td>Jump Rope HIIT</td><td>7</td><td>Intermediate</td><td>12.8</td><td>Jump Rope</td><td>High-intensity cardiovascular conditioning</td></tr><tr><td>18</td><td>Stationary Cycling</td><td>7</td><td>Beginner</td><td>9.2</td><td>Exercise Bike</td><td>Low-impact aerobic leg conditioning</td></tr><tr><td>19</td><td>Burpees</td><td>7</td><td>Advanced</td><td>13</td><td>Bodyweight</td><td>Full-body explosive metabolic conditioning</td></tr><tr><td>20</td><td>Sun Salutation Flow</td><td>8</td><td>Beginner</td><td>3.5</td><td>Yoga Mat</td><td>Dynamic full-body mobility sequence</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 2: Output of Use Case 1</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 2: Display exercise name, equipment and calories burned per minute.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT exercise_name, equipment, calories_per_min FROM Exercises;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Shows key exercise catalogue details for quick workout selection.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 20 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>equipment</th><th>calories_per_min</th></tr></thead>
+        <tbody><tr><td>Barbell Bench Press</td><td>Barbell</td><td>7.5</td></tr><tr><td>Push-Ups</td><td>Bodyweight</td><td>6.8</td></tr><tr><td>Incline Dumbbell Press</td><td>Dumbbells</td><td>7.2</td></tr><tr><td>Pull-Ups</td><td>Pull-Up Bar</td><td>8.2</td></tr><tr><td>Barbell Bent-Over Row</td><td>Barbell</td><td>7.8</td></tr><tr><td>Lat Pulldown</td><td>Cable Machine</td><td>6</td></tr><tr><td>Barbell Back Squat</td><td>Barbell</td><td>9.5</td></tr><tr><td>Walking Lunges</td><td>Dumbbells</td><td>8</td></tr><tr><td>Romanian Deadlift</td><td>Barbell</td><td>8.4</td></tr><tr><td>Overhead Shoulder Press</td><td>Barbell</td><td>7</td></tr><tr><td>Lateral Raises</td><td>Dumbbells</td><td>5.2</td></tr><tr><td>Dumbbell Bicep Curl</td><td>Dumbbells</td><td>4.8</td></tr><tr><td>Tricep Rope Pushdown</td><td>Cable Machine</td><td>5</td></tr><tr><td>Plank Hold</td><td>Bodyweight</td><td>4.2</td></tr><tr><td>Hanging Leg Raises</td><td>Pull-Up Bar</td><td>6.5</td></tr><tr><td>Treadmill Running</td><td>Treadmill</td><td>11.5</td></tr><tr><td>Jump Rope HIIT</td><td>Jump Rope</td><td>12.8</td></tr><tr><td>Stationary Cycling</td><td>Exercise Bike</td><td>9.2</td></tr><tr><td>Burpees</td><td>Bodyweight</td><td>13</td></tr><tr><td>Sun Salutation Flow</td><td>Yoga Mat</td><td>3.5</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 3: Output of Use Case 2</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 3: Display exercises burning more than 8 calories per minute.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT exercise_name, calories_per_min FROM Exercises WHERE calories_per_min &gt; 8;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Identifies high-burn exercises above the selected calorie-rate threshold.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 7 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>calories_per_min</th></tr></thead>
+        <tbody><tr><td>Pull-Ups</td><td>8.2</td></tr><tr><td>Barbell Back Squat</td><td>9.5</td></tr><tr><td>Romanian Deadlift</td><td>8.4</td></tr><tr><td>Treadmill Running</td><td>11.5</td></tr><tr><td>Jump Rope HIIT</td><td>12.8</td></tr><tr><td>Stationary Cycling</td><td>9.2</td></tr><tr><td>Burpees</td><td>13</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 4: Output of Use Case 3</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 4: Display meals with more than 500 calories.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT meal_name, meal_type, calories FROM Meals WHERE calories &gt; 500;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Finds calorie-dense meals exceeding 500 kcal.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 8 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>meal_name</th><th>meal_type</th><th>calories</th></tr></thead>
+        <tbody><tr><td>Grilled Chicken &amp; Brown Rice</td><td>Lunch</td><td>650</td></tr><tr><td>Salmon &amp; Quinoa Bowl</td><td>Dinner</td><td>610</td></tr><tr><td>Chicken Biryani High-Protein</td><td>Lunch</td><td>740</td></tr><tr><td>Tofu Stir Fry &amp; Noodles</td><td>Dinner</td><td>530</td></tr><tr><td>Mutton Keema &amp; Roti</td><td>Lunch</td><td>680</td></tr><tr><td>Dal Tadka, Jeera Rice &amp; Curd</td><td>Lunch</td><td>560</td></tr><tr><td>Steak &amp; Mashed Potatoes</td><td>Dinner</td><td>790</td></tr><tr><td>Chicken Wrap &amp; Hummus</td><td>Lunch</td><td>520</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 5: Output of Use Case 4</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 5: Display active users.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT user_id, user_name, email, gender, age, joined_date, user_status FROM Users WHERE user_status = 'Active';</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Lists registered users whose account status is currently marked Active.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 14 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>user_id</th><th>user_name</th><th>email</th><th>gender</th><th>age</th><th>joined_date</th><th>user_status</th></tr></thead>
+        <tbody><tr><td>1</td><td>Aarav Sharma</td><td>aarav@fitmate.in</td><td>Male</td><td>21</td><td>2025-01-10</td><td>Active</td></tr><tr><td>2</td><td>Ananya Gupta</td><td>ananya@fitmate.in</td><td>Female</td><td>20</td><td>2025-01-18</td><td>Active</td></tr><tr><td>3</td><td>Rohan Verma</td><td>rohan@fitmate.in</td><td>Male</td><td>22</td><td>2025-02-04</td><td>Active</td></tr><tr><td>4</td><td>Arjun Malhotra</td><td>arjun@fitmate.in</td><td>Male</td><td>23</td><td>2025-02-15</td><td>Active</td></tr><tr><td>5</td><td>Simran Kaur</td><td>simran@fitmate.in</td><td>Female</td><td>21</td><td>2025-03-01</td><td>Active</td></tr><tr><td>6</td><td>Aditya Verma</td><td>aditya@fitmate.in</td><td>Male</td><td>24</td><td>2025-03-19</td><td>Active</td></tr><tr><td>7</td><td>Neha Bansal</td><td>neha@fitmate.in</td><td>Female</td><td>22</td><td>2025-04-05</td><td>Active</td></tr><tr><td>8</td><td>Karan Arora</td><td>karan@fitmate.in</td><td>Male</td><td>25</td><td>2025-04-22</td><td>Active</td></tr><tr><td>9</td><td>Ishita Jain</td><td>ishita@fitmate.in</td><td>Female</td><td>20</td><td>2025-05-11</td><td>Active</td></tr><tr><td>10</td><td>Dev Patel</td><td>dev@fitmate.in</td><td>Male</td><td>23</td><td>2025-06-03</td><td>Active</td></tr><tr><td>11</td><td>Sanya Khanna</td><td>sanya@fitmate.in</td><td>Female</td><td>21</td><td>2025-06-20</td><td>Active</td></tr><tr><td>12</td><td>Vikram Singh</td><td>vikram@fitmate.in</td><td>Male</td><td>26</td><td>2025-07-08</td><td>Active</td></tr><tr><td>13</td><td>Pooja Yadav</td><td>pooja@fitmate.in</td><td>Female</td><td>22</td><td>2025-08-14</td><td>Active</td></tr><tr><td>15</td><td>Tanya Sethi</td><td>tanya@fitmate.in</td><td>Female</td><td>21</td><td>2025-10-05</td><td>Active</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 6: Output of Use Case 5</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 6: Display exercises in ascending order of calories per minute.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT exercise_name, calories_per_min FROM Exercises ORDER BY calories_per_min ASC;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Arranges exercises from lowest to highest calorie burn rate.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 20 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>calories_per_min</th></tr></thead>
+        <tbody><tr><td>Sun Salutation Flow</td><td>3.5</td></tr><tr><td>Plank Hold</td><td>4.2</td></tr><tr><td>Dumbbell Bicep Curl</td><td>4.8</td></tr><tr><td>Tricep Rope Pushdown</td><td>5</td></tr><tr><td>Lateral Raises</td><td>5.2</td></tr><tr><td>Lat Pulldown</td><td>6</td></tr><tr><td>Hanging Leg Raises</td><td>6.5</td></tr><tr><td>Push-Ups</td><td>6.8</td></tr><tr><td>Overhead Shoulder Press</td><td>7</td></tr><tr><td>Incline Dumbbell Press</td><td>7.2</td></tr><tr><td>Barbell Bench Press</td><td>7.5</td></tr><tr><td>Barbell Bent-Over Row</td><td>7.8</td></tr><tr><td>Walking Lunges</td><td>8</td></tr><tr><td>Pull-Ups</td><td>8.2</td></tr><tr><td>Romanian Deadlift</td><td>8.4</td></tr><tr><td>Stationary Cycling</td><td>9.2</td></tr><tr><td>Barbell Back Squat</td><td>9.5</td></tr><tr><td>Treadmill Running</td><td>11.5</td></tr><tr><td>Jump Rope HIIT</td><td>12.8</td></tr><tr><td>Burpees</td><td>13</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 7: Output of Use Case 6</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 7: Display the five highest calorie-burning exercises.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT exercise_name, calories_per_min FROM Exercises ORDER BY calories_per_min DESC LIMIT 5;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Identifies the top five most energy-intensive exercises.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 5 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>calories_per_min</th></tr></thead>
+        <tbody><tr><td>Burpees</td><td>13</td></tr><tr><td>Jump Rope HIIT</td><td>12.8</td></tr><tr><td>Treadmill Running</td><td>11.5</td></tr><tr><td>Barbell Back Squat</td><td>9.5</td></tr><tr><td>Stationary Cycling</td><td>9.2</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 8: Output of Use Case 7</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 8: Display unique equipment types.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT DISTINCT equipment FROM Exercises;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Lists required workout equipment without duplicate entries.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 9 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>equipment</th></tr></thead>
+        <tbody><tr><td>Barbell</td></tr><tr><td>Bodyweight</td></tr><tr><td>Dumbbells</td></tr><tr><td>Pull-Up Bar</td></tr><tr><td>Cable Machine</td></tr><tr><td>Treadmill</td></tr><tr><td>Jump Rope</td></tr><tr><td>Exercise Bike</td></tr><tr><td>Yoga Mat</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 9: Output of Use Case 8</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 9: Find exercises whose names contain the word 'Press'.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT exercise_name FROM Exercises WHERE exercise_name LIKE '%Press%';</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Searches exercise names for a specified pressing movement pattern.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 3 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th></tr></thead>
+        <tbody><tr><td>Barbell Bench Press</td></tr><tr><td>Incline Dumbbell Press</td></tr><tr><td>Overhead Shoulder Press</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 10: Output of Use Case 9</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 10: Display users whose names start with 'A'.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT user_name FROM Users WHERE user_name LIKE 'A%';</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Finds users by the first letter of their names.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 4 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>user_name</th></tr></thead>
+        <tbody><tr><td>Aarav Sharma</td></tr><tr><td>Ananya Gupta</td></tr><tr><td>Arjun Malhotra</td></tr><tr><td>Aditya Verma</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 11: Output of Use Case 10</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 11: Count the total number of exercises.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT COUNT(*) AS total_exercises FROM Exercises;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Returns the total exercise catalogue record count.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 1 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>total_exercises</th></tr></thead>
+        <tbody><tr><td>20</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 12: Output of Use Case 11</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 12: Calculate the average calories per minute across all exercises.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT ROUND(AVG(calories_per_min), 2) AS avg_calories_per_min FROM Exercises;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Calculates the mean calorie burn rate across the exercise library.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 1 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>avg_calories_per_min</th></tr></thead>
+        <tbody><tr><td>7.6</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 13: Output of Use Case 12</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 13: Find the maximum and minimum meal calories.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT MAX(calories) AS max_calories, MIN(calories) AS min_calories FROM Meals;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Shows the calorie range across all logged meals.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 1 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>max_calories</th><th>min_calories</th></tr></thead>
+        <tbody><tr><td>790</td><td>240</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 14: Output of Use Case 13</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 14: Calculate the total calories burned across all logged workouts.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT SUM(calories_burned) AS total_calories_burned FROM WorkoutLogs;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Aggregates total energy expenditure across all recorded workout sessions.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 1 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>total_calories_burned</th></tr></thead>
+        <tbody><tr><td>4468.5</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 15: Output of Use Case 14</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 15: Count users grouped by account status.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT user_status, COUNT(*) AS user_count FROM Users GROUP BY user_status;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Summarizes user accounts by their current status.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 2 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>user_status</th><th>user_count</th></tr></thead>
+        <tbody><tr><td>Active</td><td>14</td></tr><tr><td>Inactive</td><td>1</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 16: Output of Use Case 15</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 16: Count exercises in each category.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT c.category_name, COUNT(e.exercise_id) AS exercise_count FROM ExerciseCategories c LEFT JOIN Exercises e ON c.category_id = e.category_id GROUP BY c.category_id, c.category_name;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Shows the number of exercises assigned to each category, including empty ones.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 8 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>category_name</th><th>exercise_count</th></tr></thead>
+        <tbody><tr><td>Arms</td><td>2</td></tr><tr><td>Back</td><td>3</td></tr><tr><td>Cardio</td><td>4</td></tr><tr><td>Chest</td><td>3</td></tr><tr><td>Core</td><td>2</td></tr><tr><td>Flexibility</td><td>1</td></tr><tr><td>Legs</td><td>3</td></tr><tr><td>Shoulders</td><td>2</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 17: Output of Use Case 16</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 17: Display categories having more than 2 exercises.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT c.category_name, COUNT(e.exercise_id) AS exercise_count FROM ExerciseCategories c JOIN Exercises e ON c.category_id = e.category_id GROUP BY c.category_id, c.category_name HAVING COUNT(e.exercise_id) &gt; 2;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Filters exercise categories to show only those with more than two exercises.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 4 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>category_name</th><th>exercise_count</th></tr></thead>
+        <tbody><tr><td>Chest</td><td>3</td></tr><tr><td>Back</td><td>3</td></tr><tr><td>Legs</td><td>3</td></tr><tr><td>Cardio</td><td>4</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 18: Output of Use Case 17</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 18: Calculate average calories per minute category-wise.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT c.category_name, ROUND(AVG(e.calories_per_min), 2) AS avg_cal_per_min FROM ExerciseCategories c JOIN Exercises e ON c.category_id = e.category_id GROUP BY c.category_id, c.category_name;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Compares average calorie burn rates across exercise categories.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 8 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>category_name</th><th>avg_cal_per_min</th></tr></thead>
+        <tbody><tr><td>Chest</td><td>7.17</td></tr><tr><td>Back</td><td>7.33</td></tr><tr><td>Legs</td><td>8.63</td></tr><tr><td>Shoulders</td><td>6.1</td></tr><tr><td>Arms</td><td>4.9</td></tr><tr><td>Core</td><td>5.35</td></tr><tr><td>Cardio</td><td>11.63</td></tr><tr><td>Flexibility</td><td>3.5</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 19: Output of Use Case 18</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 19: Display exercises with category names.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT e.exercise_name, c.category_name FROM Exercises e JOIN ExerciseCategories c ON e.category_id = c.category_id;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Combines exercise records with their respective muscle-group category names.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 20 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>category_name</th></tr></thead>
+        <tbody><tr><td>Barbell Bench Press</td><td>Chest</td></tr><tr><td>Push-Ups</td><td>Chest</td></tr><tr><td>Incline Dumbbell Press</td><td>Chest</td></tr><tr><td>Pull-Ups</td><td>Back</td></tr><tr><td>Barbell Bent-Over Row</td><td>Back</td></tr><tr><td>Lat Pulldown</td><td>Back</td></tr><tr><td>Barbell Back Squat</td><td>Legs</td></tr><tr><td>Walking Lunges</td><td>Legs</td></tr><tr><td>Romanian Deadlift</td><td>Legs</td></tr><tr><td>Overhead Shoulder Press</td><td>Shoulders</td></tr><tr><td>Lateral Raises</td><td>Shoulders</td></tr><tr><td>Dumbbell Bicep Curl</td><td>Arms</td></tr><tr><td>Tricep Rope Pushdown</td><td>Arms</td></tr><tr><td>Plank Hold</td><td>Core</td></tr><tr><td>Hanging Leg Raises</td><td>Core</td></tr><tr><td>Treadmill Running</td><td>Cardio</td></tr><tr><td>Jump Rope HIIT</td><td>Cardio</td></tr><tr><td>Stationary Cycling</td><td>Cardio</td></tr><tr><td>Burpees</td><td>Cardio</td></tr><tr><td>Sun Salutation Flow</td><td>Flexibility</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 20: Output of Use Case 19</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 20: Display exercises and their targeted muscles.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT e.exercise_name, m.muscle_name, em.role FROM Exercises e JOIN ExerciseMuscles em ON e.exercise_id = em.exercise_id JOIN Muscles m ON em.muscle_id = m.muscle_id ORDER BY e.exercise_name, m.muscle_name;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Shows exercise-muscle associations, including primary and secondary targets.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 25 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>muscle_name</th><th>role</th></tr></thead>
+        <tbody><tr><td>Barbell Back Squat</td><td>Gluteus Maximus</td><td>Secondary</td></tr><tr><td>Barbell Back Squat</td><td>Quadriceps</td><td>Primary</td></tr><tr><td>Barbell Bench Press</td><td>Pectoralis Major</td><td>Primary</td></tr><tr><td>Barbell Bench Press</td><td>Triceps Brachii</td><td>Secondary</td></tr><tr><td>Barbell Bent-Over Row</td><td>Latissimus Dorsi</td><td>Primary</td></tr><tr><td>Barbell Bent-Over Row</td><td>Trapezius</td><td>Secondary</td></tr><tr><td>Dumbbell Bicep Curl</td><td>Biceps Brachii</td><td>Primary</td></tr><tr><td>Hanging Leg Raises</td><td>Rectus Abdominis</td><td>Primary</td></tr><tr><td>Incline Dumbbell Press</td><td>Deltoids</td><td>Secondary</td></tr><tr><td>Incline Dumbbell Press</td><td>Pectoralis Major</td><td>Primary</td></tr><tr><td>Lat Pulldown</td><td>Latissimus Dorsi</td><td>Primary</td></tr><tr><td>Lateral Raises</td><td>Deltoids</td><td>Primary</td></tr><tr><td>Overhead Shoulder Press</td><td>Deltoids</td><td>Primary</td></tr><tr><td>Overhead Shoulder Press</td><td>Triceps Brachii</td><td>Secondary</td></tr><tr><td>Plank Hold</td><td>Rectus Abdominis</td><td>Primary</td></tr><tr><td>Pull-Ups</td><td>Biceps Brachii</td><td>Secondary</td></tr><tr><td>Pull-Ups</td><td>Latissimus Dorsi</td><td>Primary</td></tr><tr><td>Push-Ups</td><td>Pectoralis Major</td><td>Primary</td></tr><tr><td>Push-Ups</td><td>Triceps Brachii</td><td>Secondary</td></tr><tr><td>Romanian Deadlift</td><td>Erector Spinae</td><td>Secondary</td></tr><tr><td>Romanian Deadlift</td><td>Hamstrings</td><td>Primary</td></tr><tr><td>Treadmill Running</td><td>Gastrocnemius</td><td>Secondary</td></tr><tr><td>Tricep Rope Pushdown</td><td>Triceps Brachii</td><td>Primary</td></tr><tr><td>Walking Lunges</td><td>Gluteus Maximus</td><td>Secondary</td></tr><tr><td>Walking Lunges</td><td>Quadriceps</td><td>Primary</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 21: Output of Use Case 20</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 21: Display pending workout plans with user and exercise details.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT u.user_name, e.exercise_name, wp.sets, wp.reps, wp.planned_date FROM WorkoutPlans wp JOIN Users u ON wp.user_id = u.user_id JOIN Exercises e ON wp.exercise_id = e.exercise_id WHERE wp.plan_status = 'Pending';</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Lists active scheduled workouts that users have not yet completed.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 7 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>user_name</th><th>exercise_name</th><th>sets</th><th>reps</th><th>planned_date</th></tr></thead>
+        <tbody><tr><td>Aarav Sharma</td><td>Pull-Ups</td><td>4</td><td>8</td><td>2026-12-05</td></tr><tr><td>Ananya Gupta</td><td>Treadmill Running</td><td>1</td><td>20</td><td>2026-12-04</td></tr><tr><td>Arjun Malhotra</td><td>Overhead Shoulder Press</td><td>3</td><td>12</td><td>2026-12-06</td></tr><tr><td>Aditya Verma</td><td>Jump Rope HIIT</td><td>5</td><td>30</td><td>2026-12-03</td></tr><tr><td>Karan Arora</td><td>Barbell Bent-Over Row</td><td>4</td><td>10</td><td>2026-12-07</td></tr><tr><td>Dev Patel</td><td>Burpees</td><td>4</td><td>15</td><td>2026-12-02</td></tr><tr><td>Vikram Singh</td><td>Romanian Deadlift</td><td>4</td><td>10</td><td>2026-12-08</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 22: Output of Use Case 21</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 22: Display workout logs with user, exercise and category details.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT wl.log_id, u.user_name, e.exercise_name, c.category_name, wl.duration_min, wl.calories_burned, wl.workout_date FROM WorkoutLogs wl JOIN Users u ON wl.user_id = u.user_id JOIN Exercises e ON wl.exercise_id = e.exercise_id JOIN ExerciseCategories c ON e.category_id = c.category_id;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Provides a combined workout history report across users, exercises, and categories.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 20 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>log_id</th><th>user_name</th><th>exercise_name</th><th>category_name</th><th>duration_min</th><th>calories_burned</th><th>workout_date</th></tr></thead>
+        <tbody><tr><td>1</td><td>Aarav Sharma</td><td>Barbell Bench Press</td><td>Chest</td><td>35</td><td>262.5</td><td>2026-12-01</td></tr><tr><td>2</td><td>Aarav Sharma</td><td>Pull-Ups</td><td>Back</td><td>25</td><td>205</td><td>2026-12-02</td></tr><tr><td>3</td><td>Ananya Gupta</td><td>Treadmill Running</td><td>Cardio</td><td>30</td><td>345</td><td>2026-12-02</td></tr><tr><td>4</td><td>Ananya Gupta</td><td>Plank Hold</td><td>Core</td><td>15</td><td>63</td><td>2026-12-03</td></tr><tr><td>5</td><td>Rohan Verma</td><td>Barbell Back Squat</td><td>Legs</td><td>40</td><td>380</td><td>2026-12-02</td></tr><tr><td>6</td><td>Rohan Verma</td><td>Overhead Shoulder Press</td><td>Shoulders</td><td>25</td><td>175</td><td>2026-12-04</td></tr><tr><td>7</td><td>Arjun Malhotra</td><td>Barbell Bent-Over Row</td><td>Back</td><td>35</td><td>273</td><td>2026-12-03</td></tr><tr><td>8</td><td>Arjun Malhotra</td><td>Dumbbell Bicep Curl</td><td>Arms</td><td>20</td><td>96</td><td>2026-12-04</td></tr><tr><td>9</td><td>Simran Kaur</td><td>Plank Hold</td><td>Core</td><td>20</td><td>84</td><td>2026-12-03</td></tr><tr><td>10</td><td>Simran Kaur</td><td>Stationary Cycling</td><td>Cardio</td><td>35</td><td>322</td><td>2026-12-05</td></tr><tr><td>11</td><td>Aditya Verma</td><td>Jump Rope HIIT</td><td>Cardio</td><td>20</td><td>256</td><td>2026-12-04</td></tr><tr><td>12</td><td>Neha Bansal</td><td>Push-Ups</td><td>Chest</td><td>20</td><td>136</td><td>2026-12-04</td></tr><tr><td>13</td><td>Karan Arora</td><td>Romanian Deadlift</td><td>Legs</td><td>30</td><td>252</td><td>2026-12-05</td></tr><tr><td>14</td><td>Ishita Jain</td><td>Dumbbell Bicep Curl</td><td>Arms</td><td>25</td><td>120</td><td>2026-12-06</td></tr><tr><td>15</td><td>Dev Patel</td><td>Burpees</td><td>Cardio</td><td>15</td><td>195</td><td>2026-12-06</td></tr><tr><td>16</td><td>Sanya Khanna</td><td>Walking Lunges</td><td>Legs</td><td>30</td><td>240</td><td>2026-12-07</td></tr><tr><td>17</td><td>Vikram Singh</td><td>Barbell Bench Press</td><td>Chest</td><td>40</td><td>300</td><td>2026-12-07</td></tr><tr><td>18</td><td>Vikram Singh</td><td>Incline Dumbbell Press</td><td>Chest</td><td>30</td><td>216</td><td>2026-12-08</td></tr><tr><td>19</td><td>Pooja Yadav</td><td>Stationary Cycling</td><td>Cardio</td><td>40</td><td>368</td><td>2026-12-08</td></tr><tr><td>20</td><td>Tanya Sethi</td><td>Incline Dumbbell Press</td><td>Chest</td><td>25</td><td>180</td><td>2026-12-09</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 23: Output of Use Case 22</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 23: Display meals with user details.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT m.meal_id, u.user_name, m.meal_name, m.meal_type, m.calories, m.protein_g, m.meal_date FROM Meals m JOIN Users u ON m.user_id = u.user_id;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Tracks which users logged which meals along with calorie and protein macros.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 18 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>meal_id</th><th>user_name</th><th>meal_name</th><th>meal_type</th><th>calories</th><th>protein_g</th><th>meal_date</th></tr></thead>
+        <tbody><tr><td>1</td><td>Aarav Sharma</td><td>Oats &amp; Whey Protein Shake</td><td>Breakfast</td><td>450</td><td>35</td><td>2026-12-08</td></tr><tr><td>2</td><td>Aarav Sharma</td><td>Grilled Chicken &amp; Brown Rice</td><td>Lunch</td><td>650</td><td>48</td><td>2026-12-08</td></tr><tr><td>3</td><td>Ananya Gupta</td><td>Greek Yogurt Berry Bowl</td><td>Breakfast</td><td>320</td><td>22</td><td>2026-12-08</td></tr><tr><td>4</td><td>Ananya Gupta</td><td>Paneer Tikka Salad</td><td>Dinner</td><td>480</td><td>30</td><td>2026-12-08</td></tr><tr><td>5</td><td>Rohan Verma</td><td>Egg White Omelette &amp; Toast</td><td>Breakfast</td><td>390</td><td>28</td><td>2026-12-08</td></tr><tr><td>6</td><td>Rohan Verma</td><td>Salmon &amp; Quinoa Bowl</td><td>Dinner</td><td>610</td><td>42</td><td>2026-12-08</td></tr><tr><td>7</td><td>Arjun Malhotra</td><td>Peanut Butter Banana Smoothie</td><td>Snack</td><td>420</td><td>18</td><td>2026-12-09</td></tr><tr><td>8</td><td>Arjun Malhotra</td><td>Chicken Biryani High-Protein</td><td>Lunch</td><td>740</td><td>45</td><td>2026-12-09</td></tr><tr><td>9</td><td>Simran Kaur</td><td>Sprouts Chaat &amp; Boiled Eggs</td><td>Breakfast</td><td>340</td><td>24</td><td>2026-12-09</td></tr><tr><td>10</td><td>Aditya Verma</td><td>Tofu Stir Fry &amp; Noodles</td><td>Dinner</td><td>530</td><td>28</td><td>2026-12-09</td></tr><tr><td>11</td><td>Neha Bansal</td><td>Avocado Wholegrain Toast</td><td>Breakfast</td><td>360</td><td>12</td><td>2026-12-09</td></tr><tr><td>12</td><td>Karan Arora</td><td>Mutton Keema &amp; Roti</td><td>Lunch</td><td>680</td><td>46</td><td>2026-12-09</td></tr><tr><td>13</td><td>Ishita Jain</td><td>Roasted Makhana &amp; Almonds</td><td>Snack</td><td>240</td><td>8</td><td>2026-12-10</td></tr><tr><td>14</td><td>Dev Patel</td><td>Dal Tadka, Jeera Rice &amp; Curd</td><td>Lunch</td><td>560</td><td>20</td><td>2026-12-10</td></tr><tr><td>15</td><td>Sanya Khanna</td><td>Protein Pancakes</td><td>Breakfast</td><td>410</td><td>30</td><td>2026-12-10</td></tr><tr><td>16</td><td>Vikram Singh</td><td>Steak &amp; Mashed Potatoes</td><td>Dinner</td><td>790</td><td>54</td><td>2026-12-10</td></tr><tr><td>17</td><td>Pooja Yadav</td><td>Vegetable Khichdi &amp; Ghee</td><td>Dinner</td><td>430</td><td>14</td><td>2026-12-10</td></tr><tr><td>18</td><td>Tanya Sethi</td><td>Chicken Wrap &amp; Hummus</td><td>Lunch</td><td>520</td><td>36</td><td>2026-12-10</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 24: Output of Use Case 23</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 24: Display exercises burning more than the average calories per minute.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT exercise_name, calories_per_min FROM Exercises WHERE calories_per_min &gt; (SELECT AVG(calories_per_min) FROM Exercises);</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Identifies exercises whose calorie burn rate exceeds the catalogue average.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 9 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_name</th><th>calories_per_min</th></tr></thead>
+        <tbody><tr><td>Pull-Ups</td><td>8.2</td></tr><tr><td>Barbell Bent-Over Row</td><td>7.8</td></tr><tr><td>Barbell Back Squat</td><td>9.5</td></tr><tr><td>Walking Lunges</td><td>8</td></tr><tr><td>Romanian Deadlift</td><td>8.4</td></tr><tr><td>Treadmill Running</td><td>11.5</td></tr><tr><td>Jump Rope HIIT</td><td>12.8</td></tr><tr><td>Stationary Cycling</td><td>9.2</td></tr><tr><td>Burpees</td><td>13</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 25: Output of Use Case 24</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 25: Find users who have logged at least one workout.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT u.user_id, u.user_name FROM Users u WHERE EXISTS (SELECT 1 FROM WorkoutLogs wl WHERE wl.user_id = u.user_id);</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Lists users with at least one recorded workout session.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 14 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>user_id</th><th>user_name</th></tr></thead>
+        <tbody><tr><td>1</td><td>Aarav Sharma</td></tr><tr><td>2</td><td>Ananya Gupta</td></tr><tr><td>3</td><td>Rohan Verma</td></tr><tr><td>4</td><td>Arjun Malhotra</td></tr><tr><td>5</td><td>Simran Kaur</td></tr><tr><td>6</td><td>Aditya Verma</td></tr><tr><td>7</td><td>Neha Bansal</td></tr><tr><td>8</td><td>Karan Arora</td></tr><tr><td>9</td><td>Ishita Jain</td></tr><tr><td>10</td><td>Dev Patel</td></tr><tr><td>11</td><td>Sanya Khanna</td></tr><tr><td>12</td><td>Vikram Singh</td></tr><tr><td>13</td><td>Pooja Yadav</td></tr><tr><td>15</td><td>Tanya Sethi</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 26: Output of Use Case 25</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 26: Find exercises that have never been logged in any workout.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT e.exercise_id, e.exercise_name FROM Exercises e WHERE NOT EXISTS (SELECT 1 FROM WorkoutLogs wl WHERE wl.exercise_id = e.exercise_id);</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Finds exercises with no workout log history.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 5 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_id</th><th>exercise_name</th></tr></thead>
+        <tbody><tr><td>6</td><td>Lat Pulldown</td></tr><tr><td>11</td><td>Lateral Raises</td></tr><tr><td>13</td><td>Tricep Rope Pushdown</td></tr><tr><td>15</td><td>Hanging Leg Raises</td></tr><tr><td>20</td><td>Sun Salutation Flow</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 27: Output of Use Case 26</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 27: Find users with pending workout plans.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT DISTINCT u.user_id, u.user_name FROM Users u JOIN WorkoutPlans wp ON wp.user_id = u.user_id WHERE wp.plan_status = 'Pending';</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Identifies users who currently have pending planned exercises.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 7 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>user_id</th><th>user_name</th></tr></thead>
+        <tbody><tr><td>1</td><td>Aarav Sharma</td></tr><tr><td>2</td><td>Ananya Gupta</td></tr><tr><td>4</td><td>Arjun Malhotra</td></tr><tr><td>6</td><td>Aditya Verma</td></tr><tr><td>8</td><td>Karan Arora</td></tr><tr><td>10</td><td>Dev Patel</td></tr><tr><td>12</td><td>Vikram Singh</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 28: Output of Use Case 27</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 28: Display exercises for which at least one muscle mapping exists using EXISTS.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT e.exercise_id, e.exercise_name FROM Exercises e WHERE EXISTS (SELECT 1 FROM ExerciseMuscles em WHERE em.exercise_id = e.exercise_id);</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Returns exercises that have at least one anatomical muscle mapping.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 16 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>exercise_id</th><th>exercise_name</th></tr></thead>
+        <tbody><tr><td>1</td><td>Barbell Bench Press</td></tr><tr><td>2</td><td>Push-Ups</td></tr><tr><td>3</td><td>Incline Dumbbell Press</td></tr><tr><td>4</td><td>Pull-Ups</td></tr><tr><td>5</td><td>Barbell Bent-Over Row</td></tr><tr><td>6</td><td>Lat Pulldown</td></tr><tr><td>7</td><td>Barbell Back Squat</td></tr><tr><td>8</td><td>Walking Lunges</td></tr><tr><td>9</td><td>Romanian Deadlift</td></tr><tr><td>10</td><td>Overhead Shoulder Press</td></tr><tr><td>11</td><td>Lateral Raises</td></tr><tr><td>12</td><td>Dumbbell Bicep Curl</td></tr><tr><td>13</td><td>Tricep Rope Pushdown</td></tr><tr><td>14</td><td>Plank Hold</td></tr><tr><td>15</td><td>Hanging Leg Raises</td></tr><tr><td>16</td><td>Treadmill Running</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 29: Output of Use Case 28</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 29: Display overdue pending workout plans and calculate days elapsed.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT plan_id, user_id, planned_date, DATEDIFF(CURDATE(), planned_date) AS days_overdue FROM WorkoutPlans WHERE plan_status = 'Pending' AND planned_date &lt; CURDATE();</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Calculates how many days overdue pending workout plans are as of execution date (2026-12-10).</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 7 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>plan_id</th><th>user_id</th><th>planned_date</th><th>days_overdue</th></tr></thead>
+        <tbody><tr><td>2</td><td>1</td><td>2026-12-05</td><td>5</td></tr><tr><td>3</td><td>2</td><td>2026-12-04</td><td>6</td></tr><tr><td>5</td><td>4</td><td>2026-12-06</td><td>4</td></tr><tr><td>7</td><td>6</td><td>2026-12-03</td><td>7</td></tr><tr><td>9</td><td>8</td><td>2026-12-07</td><td>3</td></tr><tr><td>11</td><td>10</td><td>2026-12-02</td><td>8</td></tr><tr><td>13</td><td>12</td><td>2026-12-08</td><td>2</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 30: Output of Use Case 29</div>
+  
+    </div>
+  
+    <div class="use-case">
+      <h3>Use Case 30: Display workout plans with readable status labels using CASE.</h3>
+      <p class="sql-label">SQL Statement:</p>
+      <pre class="sql-box">SELECT plan_id, user_id, exercise_id, plan_status, CASE WHEN plan_status = 'Completed' THEN 'Done for the day' WHEN plan_status = 'Pending' THEN 'Scheduled / Due' WHEN plan_status = 'Skipped' THEN 'Missed session' ELSE 'Other' END AS status_label FROM WorkoutPlans;</pre>
+      <p class="interp"><strong>Business Interpretation:</strong> Converts stored plan-status values into user-friendly labels.</p>
+      
+    <div class="result-grid-wrap">
+      <div class="result-grid-bar">
+        <span class="rg-title">Result Grid</span>
+        <span class="rg-meta">Filter Rows: &nbsp;|&nbsp; 15 row(s) returned</span>
+      </div>
+      <table class="result-grid">
+        <thead><tr><th>plan_id</th><th>user_id</th><th>exercise_id</th><th>plan_status</th><th>status_label</th></tr></thead>
+        <tbody><tr><td>1</td><td>1</td><td>1</td><td>Completed</td><td>Done for the day</td></tr><tr><td>2</td><td>1</td><td>4</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>3</td><td>2</td><td>16</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>4</td><td>3</td><td>7</td><td>Completed</td><td>Done for the day</td></tr><tr><td>5</td><td>4</td><td>10</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>6</td><td>5</td><td>14</td><td>Completed</td><td>Done for the day</td></tr><tr><td>7</td><td>6</td><td>17</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>8</td><td>7</td><td>20</td><td>Skipped</td><td>Missed session</td></tr><tr><td>9</td><td>8</td><td>5</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>10</td><td>9</td><td>12</td><td>Completed</td><td>Done for the day</td></tr><tr><td>11</td><td>10</td><td>19</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>12</td><td>11</td><td>8</td><td>Completed</td><td>Done for the day</td></tr><tr><td>13</td><td>12</td><td>9</td><td>Pending</td><td>Scheduled / Due</td></tr><tr><td>14</td><td>13</td><td>18</td><td>Skipped</td><td>Missed session</td></tr><tr><td>15</td><td>15</td><td>3</td><td>Completed</td><td>Done for the day</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fig-caption">Figure 31: Output of Use Case 30</div>
+  
+    </div>
+  
+
+<!-- SECTION 5: CONCLUSION -->
+<div style="margin-top: 18px;"></div>
+<h2>5. Conclusion and Future Enhancements</h2>
+<p>FitMate demonstrates the design and implementation of a normalized relational database for personal fitness, workout planning, and nutrition management. It organizes user profiles, goals, exercises, anatomical muscles, workout schedules, session logs, meals, and hydration records into ten related tables, enforcing referential integrity and domain constraints while supporting comprehensive SQL-based reporting.</p>
+<p>Possible future enhancements include integrating the MySQL backend with the React FitMate frontend via REST APIs, automated TDEE/BMI historical trend tracking, scheduled workout reminder notifications, wearable device calorie-sync pipelines, and role-based trainer/coach access control.</p>
+</body>
+</html>
