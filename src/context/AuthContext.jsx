@@ -3,7 +3,7 @@ import { createContext, useContext, useCallback } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { backendApi } from '../services/api';
 
-const AuthContext = createContext();
+export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser, removeUser] = useLocalStorage('fitmate-user', null);

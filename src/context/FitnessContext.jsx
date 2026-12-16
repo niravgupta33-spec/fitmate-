@@ -1,14 +1,15 @@
 // FitnessContext — Global Fitness Data (Synced with MySQL Backend)
 import { createContext, useContext, useCallback, useMemo, useEffect } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { useAuth } from './AuthContext';
+import { AuthContext } from './AuthContext';
 import { backendApi } from '../services/api';
 import { generateId } from '../utils/helpers';
 
 const FitnessContext = createContext();
 
 export const FitnessProvider = ({ children }) => {
-  const { user } = useAuth();
+  const auth = useContext(AuthContext);
+  const user = auth?.user ?? null;
   const [workoutLogs, setWorkoutLogs] = useLocalStorage('fitmate-workouts', []);
   const [meals, setMeals] = useLocalStorage('fitmate-meals', []);
   const [goals, setGoalsState] = useLocalStorage('fitmate-goals', { dailyCalories: 2000, dailyProtein: 150, weeklyWorkouts: 4 });
